@@ -1,0 +1,2 @@
+fn(axum::extract::State<loco_rs::prelude::AppContext>, loco_rs::prelude::Json<CreateContentRequest>) -> impl std::future::Future<Output = std::result::Result<axum::http::Response<axum_core::body::Body>, loco_rs::Error>> {controllers::content::create}
+fn(axum::extract::State<loco_rs::prelude::AppContext>, loco_rs::prelude::Json<CreateContentRequest>) -> impl std::future::Future<Output = std::result::Result<axum::http::Response<axum_core::body::Body>, loco_rs::Error>> {controllers::content::create}: axum::handler::Handler<_, _>

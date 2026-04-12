@@ -1,0 +1,12 @@
+[package]
+name = "migration"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+sea-orm-migration = "1.0"
+async-trait = "0.1"
+
+[lib]
+name = "migration"
+path = "src/lib.rs"

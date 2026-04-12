@@ -1,0 +1,12 @@
+/Users/s3nik/Desktop/rust-portfolio-forever/backend/target/debug/deps/fs_err-a2cfede5a68677e2.d: /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/lib.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/dir.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/errors.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/file.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/open_options.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/os.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/os/unix.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/path.rs
+
+/Users/s3nik/Desktop/rust-portfolio-forever/backend/target/debug/deps/libfs_err-a2cfede5a68677e2.rmeta: /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/lib.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/dir.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/errors.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/file.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/open_options.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/os.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/os/unix.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/path.rs
+
+/Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/lib.rs:
+/Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/dir.rs:
+/Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/errors.rs:
+/Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/file.rs:
+/Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/open_options.rs:
+/Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/os.rs:
+/Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/os/unix.rs:
+/Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/fs-err-2.11.0/src/path.rs:

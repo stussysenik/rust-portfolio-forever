@@ -7,38 +7,37 @@ authors = ["Stüssy Senik <portfolio@example.com>"]
 description = "WASM-first portfolio backend with Loco.rs"
 license = "MIT"
 
-[workspace]
-
 [dependencies]
-
 # Loco.rs - Rails-like framework
-loco-rs = { version = "0.14", default-features = false, features = ["cli"] }
+loco-rs = { version = "0.16", default-features = false, features = ["cli", "with-db"] }
 
 # Async runtime
 tokio = { version = "1.35", features = ["full"] }
+async-trait = "0.1"
 
 # Web framework
-axum = "0.7"
-tower = "0.4"
-tower-http = { version = "0.5", features = ["cors", "fs", "trace"] }
+axum = "0.8"
+axum-extra = "0.10"
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "fs", "trace"] }
 
 # Serialization
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 
 # Database
-sea-orm = { version = "1.0", features = ["sqlx-postgres", "sqlx-sqlite", "runtime-tokio-rustls", "macros"] }
+sea-orm = { version = "1.1", features = ["sqlx-postgres", "sqlx-sqlite", "runtime-tokio-rustls", "macros"] }
 migration = { path = "migration" }
 
 # Authentication
-jsonwebtoken = "9.3"
+jsonwebtoken = "10.0"
 bcrypt = "0.15"
 
 # Validation
-validator = { version = "0.18", features = ["derive"] }
+validator = { version = "0.19", features = ["derive"] }
 
 # Error handling
-thiserror = "1.0"
+thiserror = "2.0"
 anyhow = "1.0"
 
 # Logging
@@ -46,7 +45,7 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
 
 # Configuration
-config = "0.14"
+config = "0.15"
 dotenvy = "0.15"
 
 # Time
@@ -65,9 +64,9 @@ reqwest = { version = "0.12", features = ["json", "rustls-tls"] }
 shared = { path = "../shared" }
 
 [dev-dependencies]
-loco-rs = { version = "0.14", features = ["testing"] }
+loco-rs = { version = "0.16", features = ["testing", "with-db"] }
 serial_test = "3.1"
-insta = { version = "1.39", features = ["redactions", "yaml"] }
+insta = { version = "1.47", features = ["redactions", "yaml"] }
 
 [[bin]]
 name = "portfolio-cli"

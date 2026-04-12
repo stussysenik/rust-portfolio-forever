@@ -11,15 +11,13 @@ pub mod sections;
 pub mod websocket;
 
 use axum::{
-    extract::{Path, Query, State},
     http::StatusCode,
-    response::IntoResponse,
+    response::{IntoResponse, Response},
     Json,
 };
+use loco_rs::prelude::*;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-
-use crate::AppState;
 
 /// Standard API response wrapper
 #[derive(Serialize)]
@@ -98,4 +96,17 @@ impl ListParams {
     pub fn offset(&self) -> i64 {
         (self.page() - 1) * self.per_page()
     }
+}
+
+/// Formats a response as JSON
+pub fn format_json<T: Serialize>(data: T) -> Result<Response> {
+    Ok(Json(data).into_response())
+}
+
+pub fn bad_request(message: &str) -> Result<Response> {
+    Ok((StatusCode::BAD_REQUEST, Json(ApiResponse::<()>::error("BAD_REQUEST", message))).into_response())
+}
+
+pub fn internal_error(message: &str) -> Result<Response> {
+    Ok((StatusCode::INTERNAL_SERVER_ERROR, Json(ApiResponse::<()>::error("INTERNAL_ERROR", message))).into_response())
 }

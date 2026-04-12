@@ -4,6 +4,7 @@
 
 use chrono::{DateTime, Utc};
 use sea_orm::entity::prelude::*;
+use sea_orm::{Set, Unchanged, QueryOrder, QuerySelect, DeleteResult};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
@@ -31,7 +32,7 @@ pub enum Relation {}
 impl ActiveModelBehavior for ActiveModel {}
 
 /// Media item (image, video, audio, document)
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 pub struct MediaItem {
     pub id: String,
     pub media_type: MediaType,
@@ -45,7 +46,7 @@ pub struct MediaItem {
     pub caption: Option<String>,
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "lowercase")]
 pub enum MediaType {
     Image,
@@ -97,26 +98,20 @@ impl Content {
     /// Find content with filters
     pub async fn find_filtered(
         db: &DatabaseConnection,
-        filter: &super::ContentFilter,
+        filter: &crate::controllers::content::ContentFilter,
         offset: i64,
         limit: i64,
-    ) -> Result<(Vec<Model>, i64), DbErr> {
-        use sea_orm::{Condition, QueryOrder, QuerySelect};
-        
+    ) -> Result<(Vec<Model>, u64), DbErr> {
         let mut query = Entity::find();
         
         // Apply filters
-        let mut condition = Condition::all();
-        
         if let Some(ref section) = filter.section {
-            condition = condition.add(Column::Section.eq(section.clone()));
+            query = query.filter(Column::Section.eq(section.clone()));
         }
         
         if let Some(published) = filter.published {
-            condition = condition.add(Column::Published.eq(published));
+            query = query.filter(Column::Published.eq(published));
         }
-        
-        query = query.filter(condition);
         
         // Get total count
         let total = query.clone().count(db).await?;
@@ -125,8 +120,8 @@ impl Content {
         let items = query
             .order_by_asc(Column::Order)
             .order_by_desc(Column::CreatedAt)
-            .offset(offset)
-            .limit(limit)
+            .offset(offset as u64)
+            .limit(limit as u64)
             .all(db)
             .await?;
         

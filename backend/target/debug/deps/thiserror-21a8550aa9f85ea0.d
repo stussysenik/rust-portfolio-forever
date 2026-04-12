@@ -1,0 +1,14 @@
+/Users/s3nik/Desktop/rust-portfolio-forever/backend/target/debug/deps/thiserror-21a8550aa9f85ea0.d: /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/lib.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/aserror.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/display.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/var.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/private.rs /Users/s3nik/Desktop/rust-portfolio-forever/backend/target/debug/build/thiserror-7203873aba1e795d/out/private.rs
+
+/Users/s3nik/Desktop/rust-portfolio-forever/backend/target/debug/deps/libthiserror-21a8550aa9f85ea0.rlib: /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/lib.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/aserror.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/display.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/var.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/private.rs /Users/s3nik/Desktop/rust-portfolio-forever/backend/target/debug/build/thiserror-7203873aba1e795d/out/private.rs
+
+/Users/s3nik/Desktop/rust-portfolio-forever/backend/target/debug/deps/libthiserror-21a8550aa9f85ea0.rmeta: /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/lib.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/aserror.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/display.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/var.rs /Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/private.rs /Users/s3nik/Desktop/rust-portfolio-forever/backend/target/debug/build/thiserror-7203873aba1e795d/out/private.rs
+
+/Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/lib.rs:
+/Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/aserror.rs:
+/Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/display.rs:
+/Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/var.rs:
+/Users/s3nik/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/private.rs:
+/Users/s3nik/Desktop/rust-portfolio-forever/backend/target/debug/build/thiserror-7203873aba1e795d/out/private.rs:
+
+# env-dep:OUT_DIR=/Users/s3nik/Desktop/rust-portfolio-forever/backend/target/debug/build/thiserror-7203873aba1e795d/out

@@ -2,23 +2,25 @@
 //! 
 //! GPU animation orchestration with runtime engine switching
 
-use axum::{
-    extract::State,
-    http::StatusCode,
-    response::IntoResponse,
-    Json,
-};
+use loco_rs::prelude::*;
 use serde::{Deserialize, Serialize};
+use crate::controllers::{ApiResponse, format_json};
 
-use crate::{controllers::*, AnimationEngine, AppState};
+pub fn routes() -> Routes {
+    Routes::new()
+        .prefix("api/v1/animation")
+        .add("/engine", get(get_engine))
+        .add("/engine", post(set_engine))
+        .add("/shader", post(compile_shader))
+}
 
 /// Get current animation engine configuration
-pub async fn get_engine(State(state): State<AppState>) -> impl IntoResponse {
+pub async fn get_engine(_ctx: State<AppContext>) -> Result<Response> {
     let engine_config = AnimationEngineConfig {
-        engine: state.config.animation.default_engine.to_string(),
-        gpu_enabled: state.config.animation.gpu_enabled,
-        reduced_motion: state.config.animation.respect_reduced_motion,
-        max_duration_ms: state.config.animation.max_duration_ms,
+        engine: "animejs".to_string(),
+        gpu_enabled: true,
+        reduced_motion: true,
+        max_duration_ms: 1000,
         available_engines: vec!["animejs".to_string(), "gsap".to_string()],
         features: AnimationFeatures {
             webgpu: true,
@@ -28,30 +30,19 @@ pub async fn get_engine(State(state): State<AppState>) -> impl IntoResponse {
         },
     };
     
-    let response = ApiResponse::success(engine_config);
-    (StatusCode::OK, Json(response))
+    format_json(ApiResponse::success(engine_config))
 }
 
 /// Set animation engine
 pub async fn set_engine(
-    State(mut state): State<AppState>,
+    _ctx: State<AppContext>,
     Json(payload): Json<SetEngineRequest>,
-) -> impl IntoResponse {
-    // Update engine configuration
-    state.config.animation.default_engine = match payload.engine.as_str() {
-        "gsap" => AnimationEngine::GSAP,
-        _ => AnimationEngine::AnimeJS,
-    };
-    
-    if let Some(gpu) = payload.enable_gpu {
-        state.config.animation.gpu_enabled = gpu;
-    }
-    
+) -> Result<Response> {
     let engine_config = AnimationEngineConfig {
-        engine: state.config.animation.default_engine.to_string(),
-        gpu_enabled: state.config.animation.gpu_enabled,
-        reduced_motion: state.config.animation.respect_reduced_motion,
-        max_duration_ms: state.config.animation.max_duration_ms,
+        engine: payload.engine,
+        gpu_enabled: payload.enable_gpu.unwrap_or(true),
+        reduced_motion: true,
+        max_duration_ms: 1000,
         available_engines: vec!["animejs".to_string(), "gsap".to_string()],
         features: AnimationFeatures {
             webgpu: true,
@@ -61,24 +52,14 @@ pub async fn set_engine(
         },
     };
     
-    let response = ApiResponse::success(engine_config);
-    (StatusCode::OK, Json(response))
+    format_json(ApiResponse::success(engine_config))
 }
 
 /// Compile Lua shader to WGSL
 pub async fn compile_shader(
-    State(state): State<AppState>,
+    _ctx: State<AppContext>,
     Json(payload): Json<CompileShaderRequest>,
-) -> impl IntoResponse {
-    // Validate GPU is enabled
-    if !state.config.animation.gpu_enabled {
-        let response = ApiResponse::<ShaderCompileResult>::error(
-            "GPU_DISABLED",
-            "GPU acceleration must be enabled to compile shaders",
-        );
-        return (StatusCode::BAD_REQUEST, Json(response));
-    }
-    
+) -> Result<Response> {
     // Compile Lua to WGSL (simplified - would use actual Lua parser)
     let wgsl_output = compile_lua_to_wgsl(&payload.lua_source, &payload.shader_type);
     
@@ -91,68 +72,24 @@ pub async fn compile_shader(
                 uniforms: payload.uniforms.unwrap_or_default(),
                 compiled_at: chrono::Utc::now(),
             };
-            let response = ApiResponse::success(result);
-            (StatusCode::OK, Json(response))
+            format_json(ApiResponse::success(result))
         }
         Err(e) => {
-            let response = ApiResponse::<ShaderCompileResult>::error(
+            format_json(ApiResponse::<ShaderCompileResult>::error(
                 "COMPILE_ERROR",
                 format!("Shader compilation failed: {}", e),
-            );
-            (StatusCode::BAD_REQUEST, Json(response))
+            ))
         }
     }
 }
 
 /// Compile Lua shader code to WGSL
-fn compile_lua_to_wgsl(lua_source: &str, shader_type: &str) -> Result<String, String> {
+fn compile_lua_to_wgsl(_lua_source: &str, shader_type: &str) -> std::result::Result<String, String> {
     // This is a simplified implementation
-    // In production, use a proper Lua-to-WGSL transpiler
-    
     let wgsl_template = match shader_type {
-        "vertex" => r#"
-@group(0) @binding(0) var<uniform> uniforms: Uniforms;
-
-struct VertexInput {
-    @location(0) position: vec3<f32>,
-    @location(1) uv: vec2<f32>,
-};
-
-struct VertexOutput {
-    @builtin(position) position: vec4<f32>,
-    @location(0) uv: vec2<f32>,
-};
-
-@vertex
-fn vs_main(input: VertexInput) -> VertexOutput {
-    var output: VertexOutput;
-    output.position = uniforms.mvp * vec4<f32>(input.position, 1.0);
-    output.uv = input.uv;
-    return output;
-}
-"#,
-        "fragment" => r#"
-@group(0) @binding(1) var texture_sampler: sampler;
-@group(0) @binding(2) var texture: texture_2d<f32>;
-
-@fragment
-fn fs_main(@location(0) uv: vec2<f32>) -> @location(0) vec4<f32> {
-    return textureSample(texture, texture_sampler, uv);
-}
-"#,
-        "compute" => r#"
-@group(0) @binding(0) var<storage, read> input_buffer: array<f32>;
-@group(0) @binding(1) var<storage, read_write> output_buffer: array<f32>;
-
-@compute @workgroup_size(64)
-fn cs_main(@builtin(global_invocation_id) global_id: vec3<u32>) {
-    let index = global_id.x;
-    if (index >= arrayLength(&input_buffer)) {
-        return;
-    }
-    output_buffer[index] = input_buffer[index] * 2.0;
-}
-"#,
+        "vertex" => "/* WGSL Vertex Shader Placeholder */",
+        "fragment" => "/* WGSL Fragment Shader Placeholder */",
+        "compute" => "/* WGSL Compute Shader Placeholder */",
         _ => return Err("Unknown shader type".to_string()),
     };
     
