@@ -1,0 +1,54 @@
+// Design Tokens - Colors
+// GOV.UK Design System compliant, WCAG 2.2 AA
+
+:root {
+  // Primary brand colors
+  --color-primary: #1d70b8;
+  --color-primary-dark: #003078;
+  --color-primary-light: #5694ca;
+  
+  // Text colors - WCAG AA compliant
+  --color-text: #0b0c0c;           // 19.5:1 on white
+  --color-text-secondary: #505a5f; // 7.4:1 on white
+  --color-text-inverse: #ffffff;
+  
+  // Link colors
+  --color-link: #1d70b8;           // 4.6:1 on white
+  --color-link-hover: #003078;     // 11.8:1 on white
+  --color-link-visited: #4c2c92;   // 8.6:1 on white
+  --color-link-active: #0b0c0c;
+  
+  // Background colors
+  --color-background: #ffffff;
+  --color-background-secondary: #f3f2f1;
+  --color-background-dark: #0b0c0c;
+  
+  // Border colors
+  --color-border: #b1b4b6;
+  --color-border-input: #0b0c0c;
+  
+  // Focus colors (GOV.UK yellow)
+  --color-focus: #ffdd00;
+  --color-focus-text: #0b0c0c;
+  
+  // Status colors
+  --color-success: #00703c;
+  --color-error: #d4351c;
+  --color-warning: #f47738;
+  
+  // Animation accent colors
+  --color-accent-1: oklch(70% 0.15 250);
+  --color-accent-2: oklch(65% 0.18 300);
+  --color-accent-3: oklch(75% 0.12 180);
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: #ffffff;
+    --color-text-secondary: #b1b4b6;
+    --color-background: #0b0c0c;
+    --color-background-secondary: #1d1d1d;
+    --color-border: #505a5f;
+  }
+}

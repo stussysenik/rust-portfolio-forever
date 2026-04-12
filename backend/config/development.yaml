@@ -1,0 +1,95 @@
+# Loco.rs Development Configuration
+# GOV.UK Design System compliant, accessibility-first
+
+# Application settings
+app:
+  name: portfolio-backend
+  version: "0.1.0"
+  
+# Server configuration
+server:
+  port: 3000
+  host: "127.0.0.1"
+  timeout: 30000
+  cors:
+    enable: true
+    origins:
+      - "http://localhost:8080"
+      - "http://127.0.0.1:8080"
+    methods:
+      - GET
+      - POST
+      - PUT
+      - PATCH
+      - DELETE
+      - OPTIONS
+    headers:
+      - Content-Type
+      - Authorization
+      - X-Request-ID
+
+# Database configuration
+database:
+  uri: "sqlite://./portfolio_dev.db?mode=rwc"
+  min_connections: 1
+  max_connections: 5
+  enable_logging: true
+  auto_migrate: true
+  require_ssl: false
+
+# Authentication
+auth:
+  jwt_secret: "dev-secret-change-in-production"
+  token_expiration: 24
+  bcrypt_cost: 10
+
+# Logging
+logger:
+  level: debug
+  format: pretty
+  color: true
+
+# Workers
+workers:
+  enable: true
+  threads: 2
+
+# Cache
+cache:
+  driver: memory
+  default_ttl: 3600
+
+# Feature flags
+features:
+  websockets: true
+  rate_limiting: false
+  graphql: true
+  admin_api: true
+
+# Content settings
+content:
+  max_upload_size: 50
+  allowed_image_formats:
+    - jpg
+    - jpeg
+    - png
+    - webp
+    - gif
+    - svg
+  allowed_video_formats:
+    - mp4
+    - webm
+    - mov
+
+# Accessibility settings
+accessibility:
+  require_alt_text: true
+  min_contrast_ratio: 4.5
+  enable_a11y_lint: true
+
+# Animation settings
+animation:
+  default_engine: animejs
+  enable_gpu: true
+  respect_reduced_motion: true
+  max_duration: 1000

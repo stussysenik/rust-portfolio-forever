@@ -1,0 +1,625 @@
+# OpenSpec Portfolio Specification
+# Version: 1.0.0
+# Description: Complete portfolio system specification for hiring at top-tier companies
+
+openapi: 3.1.0
+info:
+  title: Portfolio WASM-First API
+  version: 1.0.0
+  description: |
+    A comprehensive portfolio system showcasing:
+    - Rust/Loco.rs backend with type-safe APIs
+    - WASM-first frontend with Leptos + Svelte 5
+    - Real-time features via Python (ML/CV) and Elixir (Phoenix)
+    - GPU-accelerated animations (Metal, WebGPU, WebGL)
+    - Domain expertise: AI/ML, Computer Vision, Computer Graphics, Filmmaking
+    - Low-latency software architecture
+    - Accessibility-first (GOV.UK Design System, WCAG 2.2 AA)
+    - Enterprise-ready (SOC 2, B2B features)
+  contact:
+    name: Stüssy Senik
+    url: https://stussysenik.com
+  x-voice: "Creative technologist with deep expertise in visual interaction, real-time systems, and AI/ML"
+  x-target-companies:
+    - OpenAI
+    - Ramp
+    - Windmill
+    - Apple (Experience Design Engineering)
+    - Google (Mobile Team)
+    - Meta (AI/ML, Computer Vision)
+    - Pixar/ILM (Computer Graphics, Filmmaking)
+    - Figma (Design Engineering)
+
+servers:
+  - url: https://api.stussysenik.com/v1
+    description: Production
+  - url: http://localhost:3000/v1
+    description: Local development
+
+tags:
+  - name: Content
+    description: Portfolio content management
+  - name: Realtime
+    description: Real-time collaboration and ML inference
+  - name: Animation
+    description: GPU animation engine control
+  - name: Admin
+    description: CMS and configuration
+  - name: Github
+    description: GitHub project integration
+  - name: Sections
+    description: Portfolio section management
+
+paths:
+  # Content Management
+  /content:
+    get:
+      summary: List all content
+      tags: [Content]
+      parameters:
+        - name: section
+          in: query
+          schema:
+            type: string
+            enum: [works, cv, academia, talks, labs, process]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+      responses:
+        200:
+          description: Paginated content list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContentList'
+    
+    post:
+      summary: Create new content
+      tags: [Content]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContentCreate'
+      responses:
+        201:
+          description: Content created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Content'
+
+  /content/{id}:
+    get:
+      summary: Get content by ID
+      tags: [Content]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        200:
+          description: Content details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Content'
+    
+    patch:
+      summary: Update content
+      tags: [Content]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContentUpdate'
+      responses:
+        200:
+          description: Content updated
+
+  # Real-time ML/CV
+  /realtime/infer:
+    post:
+      summary: Run ML inference (Python service)
+      tags: [Realtime]
+      description: |
+        Real-time computer vision inference using PyTorch/ONNX.
+        Supports object detection, style transfer, and pose estimation.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                image:
+                  type: string
+                  format: binary
+                model:
+                  type: string
+                  enum: [style-transfer, object-detection, pose-estimation, depth-estimation]
+                params:
+                  type: string
+                  description: JSON-encoded inference parameters
+      responses:
+        200:
+          description: Inference result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InferenceResult'
+
+  /realtime/stream:
+    get:
+      summary: WebSocket endpoint for real-time updates
+      tags: [Realtime]
+      description: |
+        Phoenix LiveView-style real-time updates via WebSocket.
+        Used for live collaboration, presence, and streaming ML results.
+      responses:
+        101:
+          description: WebSocket upgrade
+
+  # Animation Engine
+  /animation/engine:
+    get:
+      summary: Get current animation engine
+      tags: [Animation]
+      responses:
+        200:
+          description: Current engine configuration
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  engine:
+                    type: string
+                    enum: [animejs, gsap]
+                  gpu_enabled:
+                    type: boolean
+                  reduced_motion:
+                    type: boolean
+
+    post:
+      summary: Switch animation engine
+      tags: [Animation]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                engine:
+                  type: string
+                  enum: [animejs, gsap]
+                enable_gpu:
+                  type: boolean
+      responses:
+        200:
+          description: Engine switched
+
+  /animation/shader:
+    post:
+      summary: Compile and load shader
+      tags: [Animation]
+      description: |
+        Compile Lua shader code to WGSL for WebGPU execution.
+        Supports vertex, fragment, and compute shaders.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                type:
+                  type: string
+                  enum: [vertex, fragment, compute]
+                lua_source:
+                  type: string
+                uniforms:
+                  type: object
+      responses:
+        200:
+          description: Shader compiled and loaded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shader_id:
+                    type: string
+                  wgsl_output:
+                    type: string
+
+  # GitHub Integration
+  /github/projects:
+    get:
+      summary: List GitHub projects
+      tags: [Github]
+      description: |
+        Synchronized GitHub projects with rich metadata.
+        Includes stars, languages, topics, and README excerpts.
+      parameters:
+        - name: language
+          in: query
+          schema:
+            type: string
+        - name: topic
+          in: query
+          schema:
+            type: string
+      responses:
+        200:
+          description: GitHub projects list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GithubProject'
+
+  # Sections
+  /sections:
+    get:
+      summary: Get all portfolio sections
+      tags: [Sections]
+      responses:
+        200:
+          description: Sections configuration
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Section'
+
+    post:
+      summary: Reorder sections
+      tags: [Sections]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                section_ids:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        200:
+          description: Sections reordered
+
+  # Admin
+  /admin/config:
+    get:
+      summary: Get site configuration
+      tags: [Admin]
+      responses:
+        200:
+          description: Site configuration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteConfig'
+
+    patch:
+      summary: Update site configuration
+      tags: [Admin]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SiteConfigUpdate'
+      responses:
+        200:
+          description: Configuration updated
+
+components:
+  schemas:
+    Content:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        section:
+          type: string
+          enum: [works, cv, academia, talks, labs, process, blog]
+        title:
+          type: string
+        description:
+          type: string
+        content:
+          type: string
+        media:
+          type: array
+          items:
+            $ref: '#/components/schemas/Media'
+        metadata:
+          $ref: '#/components/schemas/ContentMetadata'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        published:
+          type: boolean
+        order:
+          type: integer
+
+    ContentCreate:
+      type: object
+      required: [section, title]
+      properties:
+        section:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        content:
+          type: string
+        media:
+          type: array
+          items:
+            $ref: '#/components/schemas/MediaCreate'
+
+    ContentUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        content:
+          type: string
+        published:
+          type: boolean
+        order:
+          type: integer
+
+    ContentList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Content'
+        total:
+          type: integer
+        page:
+          type: integer
+        per_page:
+          type: integer
+
+    Media:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [image, video, audio, document]
+        url:
+          type: string
+        thumbnail_url:
+          type: string
+        alt_text:
+          type: string
+        aspect_ratio:
+          type: number
+        width:
+          type: integer
+        height:
+          type: integer
+
+    MediaCreate:
+      type: object
+      required: [type, url]
+      properties:
+        type:
+          type: string
+        url:
+          type: string
+        alt_text:
+          type: string
+
+    ContentMetadata:
+      type: object
+      properties:
+        tools:
+          type: array
+          items:
+            type: string
+        technologies:
+          type: array
+          items:
+            type: string
+        categories:
+          type: array
+          items:
+            type: string
+        year:
+          type: integer
+        client:
+          type: string
+        role:
+          type: string
+        links:
+          type: array
+          items:
+            type: object
+            properties:
+              label:
+                type: string
+              url:
+                type: string
+        github_url:
+          type: string
+        demo_url:
+          type: string
+
+    InferenceResult:
+      type: object
+      properties:
+        model:
+          type: string
+        inference_time_ms:
+          type: number
+        result:
+          type: object
+        preview_url:
+          type: string
+        metadata:
+          type: object
+
+    GithubProject:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        full_name:
+          type: string
+        description:
+          type: string
+        html_url:
+          type: string
+        language:
+          type: string
+        languages:
+          type: object
+          additionalProperties:
+            type: integer
+        topics:
+          type: array
+          items:
+            type: string
+        stargazers_count:
+          type: integer
+        forks_count:
+          type: integer
+        updated_at:
+          type: string
+          format: date-time
+        readme_excerpt:
+          type: string
+        showcase_enabled:
+          type: boolean
+
+    Section:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [hero, works, cv, academia, talks, labs, process, terminal, os, likes, minor, gallery, gifts, blog, timeline]
+        label:
+          type: string
+        enabled:
+          type: boolean
+        order:
+          type: integer
+        config:
+          type: object
+        component_key:
+          type: string
+
+    SiteConfig:
+      type: object
+      properties:
+        theme:
+          type: string
+          enum: [minimal, dark, light, system]
+        animation_engine:
+          type: string
+          enum: [animejs, gsap]
+        gpu_enabled:
+          type: boolean
+        reduced_motion:
+          type: boolean
+        feature_flags:
+          type: object
+          additionalProperties:
+            type: boolean
+        seo:
+          $ref: '#/components/schemas/SEOConfig'
+        social:
+          $ref: '#/components/schemas/SocialConfig'
+
+    SiteConfigUpdate:
+      type: object
+      properties:
+        theme:
+          type: string
+        animation_engine:
+          type: string
+        gpu_enabled:
+          type: boolean
+        feature_flags:
+          type: object
+
+    SEOConfig:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        image:
+          type: string
+        twitter_card:
+          type: string
+        twitter_site:
+          type: string
+
+    SocialConfig:
+      type: object
+      properties:
+        github:
+          type: string
+        twitter:
+          type: string
+        linkedin:
+          type: string
+        email:
+          type: string
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    apiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+
+security:
+  - bearerAuth: []
