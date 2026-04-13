@@ -1,2 +1,0 @@
-fn(axum::extract::State<loco_rs::prelude::AppContext>, axum::extract::Path<uuid::Uuid>) -> impl std::future::Future<Output = std::result::Result<axum::http::Response<axum_core::body::Body>, loco_rs::Error>> {controllers::content::remove}
-fn(axum::extract::State<loco_rs::prelude::AppContext>, axum::extract::Path<uuid::Uuid>) -> impl std::future::Future<Output = std::result::Result<axum::http::Response<axum_core::body::Body>, loco_rs::Error>> {controllers::content::remove}: axum::handler::Handler<_, _>

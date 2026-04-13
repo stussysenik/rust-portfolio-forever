@@ -3,111 +3,50 @@ name = "portfolio-frontend"
 version = "0.1.0"
 edition = "2021"
 authors = ["Stüssy Senik <portfolio@example.com>"]
-description = "WASM-first portfolio frontend with Leptos + Svelte 5"
+description = "WASM-first portfolio frontend — Leptos + WebAssembly"
 license = "MIT"
 
 [lib]
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-# Leptos - Rust WASM framework
-leptos = { version = "0.6", features = ["nightly", "csr"] }
-leptos_router = { version = "0.6", features = ["nightly", "csr"] }
-leptos_meta = { version = "0.6", features = ["nightly", "csr"] }
+# Leptos reactive WASM framework (CSR = client-side rendering via WASM)
+leptos = { version = "0.6", features = ["csr"] }
+leptos_router = { version = "0.6", features = ["csr"] }
+leptos_meta = { version = "0.6", features = ["csr"] }
 
 # WASM bindings
 wasm-bindgen = "0.2"
-wasm-bindgen-futures = "0.4"
-js-sys = "0.3"
-web-sys = { version = "0.3", features = [
-    "console",
-    "Document",
-    "Element",
-    "Event",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-    "Window",
-    "WebSocket",
-    "MessageEvent",
-    "CanvasRenderingContext2d",
-    "HtmlCanvasElement",
-    "Request",
-    "RequestInit",
-    "RequestMode",
-    "Response",
-    "Headers",
-] }
 
-# Serialization
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
-serde-wasm-bindgen = "0.6"
-
-# HTTP client
-reqwasm = "0.5"
-gloo-net = "0.5"
-
-# State management
-futures = "0.3"
-
-# Shared types
-shared = { path = "../shared" }
+# Panic messages in the browser console
+console_error_panic_hook = "0.1"
 
 # Logging
-wasm-logger = "0.2"
 log = "0.4"
+wasm-logger = "0.2"
 
-# Animation
-# Note: Animation bindings would be created manually or via wasm-bindgen
+# Shared request/response DTOs (types-only; no reqwest transitively).
+portfolio-shared = { path = "../shared" }
 
-[dependencies.web-sys]
-version = "0.3"
-features = [
-    "console",
-    "Window",
-    "Document",
-    "Element",
-    "Event",
-    "EventTarget",
-    "HtmlElement",
-    "Node",
-    "HtmlCollection",
-    "CssStyleDeclaration",
-    "DomTokenList",
-    "Request",
-    "RequestInit",
-    "RequestMode",
-    "Response",
-    "Headers",
-    "WebSocket",
-    "MessageEvent",
-    "ErrorEvent",
-    "CloseEvent",
-    "HtmlCanvasElement",
-    "CanvasRenderingContext2d",
-    "ImageData",
-    "HtmlImageElement",
-    "IntersectionObserver",
-    "IntersectionObserverEntry",
-    "DomRectReadOnly",
-    "ResizeObserver",
-    "ResizeObserverEntry",
-    "MediaQueryList",
-    "MediaQueryListEvent",
-    "Storage",
-    "Location",
-    "History",
-    "PopStateEvent",
-    "CustomEvent",
-    "CustomEventInit",
-]
+# WASM HTTP client — small, gloo/tokio-free, the standard Leptos CSR fetch layer.
+gloo-net = { version = "0.5", features = ["http"] }
 
-[dev-dependencies]
-wasm-bindgen-test = "0.3"
+# Serde / JSON for the frontend response DTOs declared in `src/api.rs`.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Glue between Leptos resources and the gloo futures.
+wasm-bindgen-futures = "0.4"
+
+# API error enum.
+thiserror = "1"
+
+# Uuid types on the wire. `js` feature is mandatory on wasm32 — without it
+# `getrandom` has no backend and the build fails.
+uuid = { version = "1", features = ["v4", "serde", "js"] }
 
 [profile.release]
-opt-level = 'z'
+opt-level = "z"
 lto = true
 codegen-units = 1
 panic = "abort"

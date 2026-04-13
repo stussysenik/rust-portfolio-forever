@@ -1,0 +1,22 @@
+// =============================================================================
+// DESIGN SYSTEM — Token Index
+// =============================================================================
+// Single entry point for all design tokens. Import this file to get every
+// token partial in dependency order:
+//
+//   1. colors     — theme palettes + semantic color tokens
+//   2. typography — typeface stacks + fluid type scale + weights/leading
+//   3. spacing    — 8px-grid scale + container widths + layout tokens
+//   4. motion     — duration + easing + prefers-reduced-motion handling
+//
+// Usage in a SCSS file that needs tokens:
+//   @use '../tokens' as tokens;
+//
+// Or from main.scss / a consumer that @forward s this index:
+//   @forward 'tokens';
+// =============================================================================
+
+@forward 'colors';
+@forward 'typography';
+@forward 'spacing';
+@forward 'motion';

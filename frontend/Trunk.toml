@@ -1,0 +1,9 @@
+[build]
+target = "index.html"
+dist   = "dist"
+
+[serve]
+address = "127.0.0.1"
+# 8080 is commonly taken by other local dev servers (e.g. Phoenix `server.ex`).
+# 8090 picked to avoid collision; adjust locally if needed.
+port    = 8090

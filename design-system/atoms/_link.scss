@@ -1,0 +1,106 @@
+// =============================================================================
+// DESIGN SYSTEM — Link Atom
+// =============================================================================
+// .link                — inline hyperlink with underline
+// .link--quiet         — no underline at rest (underlines on hover/focus)
+// .link--external      — adds external-link icon via CSS content
+//
+// These classes are for INLINE links in body copy. Navigation links use
+// .nav-item (molecules/_nav-item.scss) instead.
+//
+// WCAG 2.2 coverage:
+//   1.4.3  — color tokens provide required contrast ratios
+//   2.4.4  — link purpose should be clear from link text (author responsibility)
+//   2.4.7  — :focus-visible ring from global _base.scss
+//   1.4.1  — underline ensures links are NOT distinguished by color alone
+// =============================================================================
+
+// ---------------------------------------------------------------------------
+// Base link
+// Uses color tokens which are theme-aware — they update automatically when
+// [data-theme] changes on an ancestor element.
+// ---------------------------------------------------------------------------
+.link {
+  color: var(--color-link);
+  text-decoration: underline;
+
+  // Use `text-decoration-color` for finer underline control
+  // At rest: slightly muted underline; on hover: full color
+  text-decoration-color: color-mix(in oklch, var(--color-link) 50%, transparent);
+  text-decoration-thickness: 1px;  // thin by default
+  text-underline-offset: 3px;      // breathing room between text and line
+  text-decoration-skip-ink: auto;  // skip descenders (g, p, y, etc.)
+
+  transition:
+    color                    var(--dur-fast) var(--ease-standard),
+    text-decoration-color    var(--dur-fast) var(--ease-standard),
+    text-decoration-thickness var(--dur-fast) var(--ease-standard);
+
+  &:hover {
+    color: var(--color-link-hover);
+    text-decoration-color: var(--color-link-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  // :focus-visible ring comes from global _base.scss
+  // We set border-radius here so the outline hugs the text shape
+  &:focus-visible {
+    border-radius: 2px;
+  }
+
+  // Visited state — distinguish visited links (WCAG 2.4.9 good practice)
+  &:visited {
+    color: color-mix(in oklch, var(--color-link) 75%, var(--color-muted));
+  }
+
+  // Active (click) — brief color shift
+  &:active {
+    color: var(--color-accent-hover);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// .link--quiet — minimal at rest, reveals underline on hover/focus
+// Good for less critical links in dense layouts (metadata, dates, tags).
+// ---------------------------------------------------------------------------
+.link--quiet {
+  text-decoration: none;
+  color: var(--color-fg-secondary);
+
+  &:hover {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  &:focus-visible {
+    color: var(--color-fg);
+    text-decoration: underline;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// .link--external — signals the link opens in a new tab/window
+// The icon is injected via CSS ::after — NOT replacing alt text. Screen
+// readers will still need visually-hidden text like "(opens in new tab)".
+//
+// Usage:
+//   <a class="link link--external"
+//      href="https://example.com"
+//      target="_blank"
+//      rel="noopener noreferrer">
+//     Example site
+//     <span class="sr-only">(opens in new tab)</span>
+//   </a>
+// ---------------------------------------------------------------------------
+.link--external {
+  &::after {
+    content: '\2197'; // ↗ northeast arrow
+    display: inline-block;
+    margin-inline-start: 0.2em;
+    font-size: 0.8em;
+    vertical-align: super;
+    text-decoration: none;
+  }
+}

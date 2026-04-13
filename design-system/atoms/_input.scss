@@ -1,0 +1,148 @@
+// =============================================================================
+// DESIGN SYSTEM — Input Atom
+// =============================================================================
+// .input               — text input base
+// .input--error        — error state (red border)
+// .input--success      — success state (green border)
+// .input--sm           — compact size
+// .input--lg           — large size
+//
+// Paired with .form-field (molecules/_form-field.scss) which adds a label
+// and error message around the input.
+//
+// WCAG 2.2 coverage:
+//   1.4.3  — text contrast ensured via color tokens
+//   1.4.11 — border color has 3:1 contrast against background
+//   2.4.7  — :focus-visible ring from _base.scss
+//   3.3.1  — error state clearly signals invalid input (not color alone)
+// =============================================================================
+
+.input {
+  // Layout
+  display: block;
+  width: 100%;
+
+  // Sizing
+  padding-inline: var(--space-4);  // 16px
+  padding-block:  var(--space-3);  // 12px
+  min-height: 44px;                // WCAG 2.5.5 touch target
+
+  // Typography
+  font-family:    var(--font-sans);
+  font-size:      var(--text-base);
+  font-weight:    var(--font-weight-normal, 400);
+  line-height:    var(--leading-normal, 1.55);
+  color:          var(--color-fg);
+
+  // Shape & surface
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius:  var(--radius-md, 8px);
+
+  // Disable native OS appearance (iOS insets etc.)
+  appearance: none;
+  -webkit-appearance: none;
+
+  // Transition — hover and focus border animate smoothly
+  transition:
+    border-color  var(--dur-fast) var(--ease-standard),
+    box-shadow    var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
+
+  // Placeholder
+  &::placeholder {
+    color: var(--color-muted);
+    opacity: 1; // Firefox reduces placeholder opacity by default
+  }
+
+  // Hover — slightly darker border to signal interactivity
+  &:hover:not(:disabled):not([readonly]) {
+    border-color: var(--color-border-strong);
+  }
+
+  // Focus — use :focus-visible from _base.scss, but also reinforce border
+  &:focus-visible {
+    border-color: var(--color-accent);
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  // Read-only — de-emphasize without full disabled treatment
+  &[readonly] {
+    background-color: var(--color-bg-alt);
+    cursor: default;
+  }
+
+  // Disabled
+  &:disabled {
+    background-color: var(--color-bg-alt);
+    border-color: var(--color-border-subtle);
+    color: var(--color-muted);
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Textarea — allows vertical resize only (no horizontal scroll quirks)
+// ---------------------------------------------------------------------------
+textarea.input {
+  resize: vertical;
+  min-height: 120px;
+}
+
+// ---------------------------------------------------------------------------
+// Select — custom arrow to override browser default
+// ---------------------------------------------------------------------------
+select.input {
+  padding-inline-end: var(--space-10); // make room for arrow
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-4) center;
+  background-size: 1rem;
+  cursor: pointer;
+}
+
+// ---------------------------------------------------------------------------
+// State modifiers
+// ---------------------------------------------------------------------------
+
+// Error state — not color alone: border changes AND icon expected in label area
+.input--error {
+  border-color: var(--color-error);
+
+  &:focus-visible {
+    outline-color: var(--color-error);
+    border-color:  var(--color-error);
+  }
+}
+
+// Success state
+.input--success {
+  border-color: var(--color-success);
+
+  &:focus-visible {
+    outline-color: var(--color-success);
+    border-color:  var(--color-success);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Size modifiers
+// ---------------------------------------------------------------------------
+
+.input--sm {
+  padding-inline: var(--space-3);
+  padding-block:  var(--space-2);
+  font-size:      var(--text-sm);
+  min-height:     36px;
+  border-radius:  var(--radius-sm, 4px);
+}
+
+.input--lg {
+  padding-inline: var(--space-6);
+  padding-block:  var(--space-4);
+  font-size:      var(--text-lg);
+  min-height:     52px;
+  border-radius:  var(--radius-lg, 12px);
+}

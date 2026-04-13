@@ -1,0 +1,160 @@
+// =============================================================================
+// DESIGN SYSTEM — Card Molecule
+// =============================================================================
+// .card                — base card container
+// .card__header        — top area (image, title, meta)
+// .card__body          — main content area (copy, tags)
+// .card__footer        — bottom area (actions, links)
+//
+// Modifiers:
+// .card--flat          — no shadow, border only (for dense grids)
+// .card--raised        — stronger shadow (hover or featured state)
+// .card--link          — entire card is clickable; hover/focus lift
+//
+// A card is a "molecule" because it composes atomic elements:
+//   .badge (status/category), .link (cta), .btn (actions).
+//
+// Usage:
+//   <article class="card">
+//     <header class="card__header">
+//       <img src="…" alt="…">
+//     </header>
+//     <div class="card__body">
+//       <h3>Title</h3>
+//       <p>Description</p>
+//     </div>
+//     <footer class="card__footer">
+//       <a class="btn btn--primary btn--sm" href="…">View project</a>
+//     </footer>
+//   </article>
+// =============================================================================
+
+// ---------------------------------------------------------------------------
+// Base card
+// ---------------------------------------------------------------------------
+.card {
+  // Surface — sits on an elevated surface token above the page background
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg, 12px);
+
+  // Shadow — subtle depth, not decorative
+  box-shadow:
+    0 1px 3px oklch(0 0 0 / 0.04),
+    0 4px 16px oklch(0 0 0 / 0.06);
+
+  // Contain children so border-radius clips media
+  overflow: hidden;
+
+  // Smooth transitions for hover and theme change
+  transition:
+    box-shadow       var(--dur-base) var(--ease-standard),
+    border-color     var(--dur-fast) var(--ease-standard),
+    transform        var(--dur-base) var(--ease-decelerate),
+    background-color var(--dur-slow) var(--ease-standard);
+}
+
+// ---------------------------------------------------------------------------
+// Card slots — header / body / footer
+// ---------------------------------------------------------------------------
+
+// Header — typically contains a media element (image, video) or metadata row
+.card__header {
+  // When the header holds an image, it should bleed to all edges
+  // Add a class or data-attr for padding if text is in the header
+  position: relative;
+
+  // Image inside header fills full width
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+}
+
+// Body — primary content: title, description, tags
+.card__body {
+  padding: var(--space-6); // 24px on all sides
+
+  // Vertical spacing between children (e.g. <h3> + <p> + badges)
+  > * + * {
+    margin-block-start: var(--space-3); // 12px between siblings
+  }
+
+  // Headings inside cards — slightly smaller than page headings
+  h2, h3, h4 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-semibold, 550);
+    line-height: var(--leading-snug, 1.2);
+    letter-spacing: var(--tracking-tight, -0.025em);
+  }
+
+  // Descriptive copy — constrained line length for readability
+  p {
+    color: var(--color-fg-secondary);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed, 1.7);
+    max-inline-size: none; // inside a card, let the container control width
+  }
+}
+
+// Footer — actions, links, timestamps, secondary meta
+.card__footer {
+  padding: var(--space-4) var(--space-6); // 16px/24px — slightly less than body
+  border-top: 1px solid var(--color-border-subtle);
+
+  // Flex row: left-align actions, right-align meta
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+// ---------------------------------------------------------------------------
+// Modifiers
+// ---------------------------------------------------------------------------
+
+// Flat — no shadow, border only. Use in dense grids or on bg-alt background
+.card--flat {
+  box-shadow: none;
+  border-color: var(--color-border);
+}
+
+// Raised — stronger elevation. Use for featured or hovered cards
+.card--raised {
+  box-shadow:
+    0 4px 16px oklch(0 0 0 / 0.08),
+    0 8px 32px oklch(0 0 0 / 0.10);
+}
+
+// Link card — the entire card is a clickable surface
+// Wrap with <a class="card card--link"> or add role="link" + tabindex="0"
+.card--link {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+
+  // Hover lift
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 8px 24px oklch(0 0 0 / 0.10),
+      0 16px 40px oklch(0 0 0 / 0.08);
+    border-color: var(--color-border-strong);
+  }
+
+  // Focus — keyboard users get the global ring + same lift
+  &:focus-visible {
+    transform: translateY(-3px);
+  }
+
+  // Active — snap back on click
+  &:active {
+    transform: translateY(0);
+    box-shadow:
+      0 1px 3px oklch(0 0 0 / 0.04),
+      0 4px 16px oklch(0 0 0 / 0.06);
+  }
+}

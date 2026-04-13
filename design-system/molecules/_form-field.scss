@@ -1,0 +1,131 @@
+// =============================================================================
+// DESIGN SYSTEM — Form Field Molecule
+// =============================================================================
+// .form-field          — wrapper composing label + input + error message
+// .form-field__label   — visible label above the input
+// .form-field__hint    — optional hint text below label, above input
+// .form-field__input   — the .input atom (no extra styling needed here)
+// .form-field__error   — error message below the input
+// .form-field--error   — modifier that activates red error state visually
+// .form-field--required — shows a required marker (asterisk) on the label
+//
+// A "molecule" because it combines three atoms:
+//   .input (atoms/_input.scss) + <label> + error/hint <p> elements
+//
+// Usage:
+//   <div class="form-field">
+//     <label class="form-field__label" for="email">
+//       Email address
+//     </label>
+//     <p class="form-field__hint" id="email-hint">
+//       We'll never share your email.
+//     </p>
+//     <input
+//       class="input"
+//       id="email"
+//       type="email"
+//       aria-describedby="email-hint email-error"
+//     >
+//     <p class="form-field__error" id="email-error" role="alert" hidden>
+//       Please enter a valid email address.
+//     </p>
+//   </div>
+//
+// WCAG 2.2 coverage:
+//   1.3.1  — label associated via <label for="…"> (not CSS)
+//   3.3.1  — error message in aria role="alert", also visually present
+//   3.3.2  — hint text provides instruction before the error
+//   1.4.1  — error not conveyed by color alone (.form-field__error + icon)
+// =============================================================================
+
+// ---------------------------------------------------------------------------
+// Form field wrapper — stacks label → hint → input → error vertically
+// ---------------------------------------------------------------------------
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2); // 8px between each slot
+}
+
+// ---------------------------------------------------------------------------
+// Label
+// ---------------------------------------------------------------------------
+.form-field__label {
+  font-family:    var(--font-sans);
+  font-size:      var(--text-sm);
+  font-weight:    var(--font-weight-semibold, 550);
+  line-height:    var(--leading-snug, 1.2);
+  color:          var(--color-fg);
+
+  // Cursor clarifies the label is associated with an interactive control
+  cursor: default;
+}
+
+// Required marker — appended via CSS so it doesn't pollute accessible names
+// Usage: add .form-field--required to .form-field wrapper
+.form-field--required .form-field__label::after {
+  content: ' *';
+  color: var(--color-error);
+  font-weight: var(--font-weight-bold, 650);
+  aria-hidden: true; // CSS content is already hidden from AT by default
+}
+
+// ---------------------------------------------------------------------------
+// Hint text — supplementary instructions shown BEFORE the input so screen
+// readers announce it as part of the field description (via aria-describedby)
+// ---------------------------------------------------------------------------
+.form-field__hint {
+  font-size:  var(--text-xs);
+  color:      var(--color-muted);
+  line-height: var(--leading-relaxed, 1.7);
+  margin: 0;
+  max-inline-size: none;
+
+  // Remove the default paragraph max-inline-size from _base.scss
+  // (form fields should be constrained by their container, not by text width)
+}
+
+// ---------------------------------------------------------------------------
+// Error message — appears below the input on validation failure
+// The [hidden] attribute hides it until JS or server renders the error.
+// role="alert" announces it to AT users when it becomes visible.
+// ---------------------------------------------------------------------------
+.form-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1); // 4px between icon and message
+
+  font-size:   var(--text-xs);
+  font-weight: var(--font-weight-medium, 450);
+  color:       var(--color-error);
+  line-height: var(--leading-normal, 1.55);
+  margin: 0;
+  max-inline-size: none;
+
+  // Error icon — "⚠" prefix so error is NOT conveyed by color alone (WCAG 1.4.1)
+  &::before {
+    content: '⚠';
+    font-size: 0.85em;
+    flex-shrink: 0;
+    margin-block-start: 0.1em; // optical alignment with first line
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Error state modifier — activates the error border on the .input inside
+// Adds the border directly without JS toggling an additional .input--error
+// class on the input element (reduces coupling between form-field and input).
+// ---------------------------------------------------------------------------
+.form-field--error {
+  // Target the .input atom inside the field
+  .input,
+  input,
+  textarea,
+  select {
+    border-color: var(--color-error);
+
+    &:focus-visible {
+      outline-color: var(--color-error);
+    }
+  }
+}

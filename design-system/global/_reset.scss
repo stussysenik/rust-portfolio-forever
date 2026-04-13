@@ -1,0 +1,182 @@
+// =============================================================================
+// DESIGN SYSTEM — Modern CSS Reset
+// =============================================================================
+// Opinionated, minimal reset. Goals:
+//   1. Remove browser inconsistencies (margin, padding, list styles)
+//   2. Enforce predictable box model (border-box everywhere)
+//   3. Inherit font properties on form elements (browser default is wrong)
+//   4. Make media elements block-level (avoids bottom gap on inline imgs)
+//   5. Avoid fighting cascade — reset only what you must
+//
+// Deliberately does NOT reset colors, fonts, or backgrounds — those come
+// from _base.scss which consumes design tokens.
+// =============================================================================
+
+// ---------------------------------------------------------------------------
+// Box model — border-box everywhere
+// The most impactful single-line reset. With content-box (default), padding
+// and border EXPAND an element beyond its stated width. Border-box includes
+// them, making layout math straightforward.
+// ---------------------------------------------------------------------------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// ---------------------------------------------------------------------------
+// Remove default margins + padding
+// Browsers apply non-zero margins to headings, paragraphs, lists, etc.
+// We reset them all; spacing is then applied deliberately via tokens.
+// ---------------------------------------------------------------------------
+* {
+  margin: 0;
+  padding: 0;
+}
+
+// ---------------------------------------------------------------------------
+// HTML root defaults
+// ---------------------------------------------------------------------------
+html {
+  // Prevent font-size inflation on iOS (Safari auto-adjusts after rotation)
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
+  // Enable subpixel rendering and ligatures globally
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+
+  // Prevent horizontal scroll from overflowing children
+  overflow-x: clip;
+}
+
+// ---------------------------------------------------------------------------
+// Body resets
+// ---------------------------------------------------------------------------
+body {
+  // Ensure the body always fills the full viewport height
+  min-height: 100dvh; // dvh = dynamic viewport height (accounts for mobile toolbars)
+
+  // Default line-height should be set intentionally, not inherited from browser
+  line-height: 1.5;
+}
+
+// ---------------------------------------------------------------------------
+// Typography — remove opinionated browser styles
+// ---------------------------------------------------------------------------
+h1, h2, h3, h4, h5, h6 {
+  // font-size and font-weight defaults come from browser UA stylesheet.
+  // We don't reset them here; _base.scss applies design-system values.
+  // Headings should not inherit unusual line-heights from ancestors.
+  line-height: 1.2;
+}
+
+// Prevent superscript / subscript from affecting line-box height
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sup { top: -0.5em; }
+sub { bottom: -0.25em; }
+
+// ---------------------------------------------------------------------------
+// Lists — remove browser bullet points and indentation
+// Semantic list styling (ul inside nav, etc.) is applied in component files.
+// ---------------------------------------------------------------------------
+ul,
+ol {
+  list-style: none;
+}
+
+// ---------------------------------------------------------------------------
+// Links — reset browser default underline color mismatch in some browsers
+// ---------------------------------------------------------------------------
+a {
+  color: inherit;
+  text-decoration-skip-ink: auto; // cleaner underlines that skip descenders
+}
+
+// ---------------------------------------------------------------------------
+// Media — block-level by default prevents the "image gap" at baseline
+// ---------------------------------------------------------------------------
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+// ---------------------------------------------------------------------------
+// Form elements — inherit font from parent (browsers don't do this by default)
+// Without this, <button>, <input>, <textarea>, <select> use system UI font
+// regardless of what you set on <body>.
+// ---------------------------------------------------------------------------
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+// ---------------------------------------------------------------------------
+// Button reset — removes browser default appearance
+// Actual button styling lives in atoms/_button.scss
+// ---------------------------------------------------------------------------
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+// ---------------------------------------------------------------------------
+// Tables — normalize table presentation
+// ---------------------------------------------------------------------------
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+// ---------------------------------------------------------------------------
+// Horizontal rule
+// ---------------------------------------------------------------------------
+hr {
+  border: none;
+  border-top: 1px solid var(--color-border, currentColor);
+  height: 0;
+  overflow: visible;
+}
+
+// ---------------------------------------------------------------------------
+// Pre-formatted text
+// ---------------------------------------------------------------------------
+pre,
+code,
+kbd,
+samp {
+  font-family: var(--font-mono, monospace);
+  font-size: 1em; // inherit size context (browser resets this to smaller)
+}
+
+pre {
+  overflow-x: auto; // horizontal scroll for long code blocks, not page
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+// ---------------------------------------------------------------------------
+// Hidden attribute — should always hide visually AND from AT
+// Some browsers need this explicitly if display:contents is set on the parent
+// ---------------------------------------------------------------------------
+[hidden] {
+  display: none !important;
+}

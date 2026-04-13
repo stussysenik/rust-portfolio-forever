@@ -1,0 +1,181 @@
+// =============================================================================
+// DESIGN SYSTEM — Hero Organism
+// =============================================================================
+// .hero                — base hero section wrapper
+// .hero__inner         — max-width + gutter container
+// .hero__content       — text content block
+// .hero__visual        — media/visual block (image, video, canvas)
+// .hero__title         — headline text
+// .hero__sub           — subheadline / descriptor
+// .hero__actions       — CTA button group
+//
+// Layout modifiers (from source project's feat/theme-overhaul):
+// .hero--stacked       — single column: content above visual (mobile default)
+// .hero--diptych       — two-panel split: content left | visual right (50/50)
+// .hero--editorial     — asymmetric: content left (wider) | visual right (narrower)
+//
+// These three modes cover the main editorial layouts from the source project.
+// "Diptych" references the art term for a two-panel work — content and image
+// exist as equal, complementary panels.
+//
+// Scale/density tokens inherited from spacing tokens (_spacing.scss).
+// =============================================================================
+
+// ---------------------------------------------------------------------------
+// Base hero
+// ---------------------------------------------------------------------------
+.hero {
+  // Full viewport width band
+  width: 100%;
+
+  // Vertical breathing room — uses the section-gap token which scales with
+  // the responsive breakpoints defined in _spacing.scss
+  padding-block: var(--section-gap);
+}
+
+// Inner — max-width + horizontal gutters
+.hero__inner {
+  max-width: var(--container-max, 1600px);
+  margin-inline: auto;
+  padding-inline: var(--container-padding, var(--space-sm));
+}
+
+// ---------------------------------------------------------------------------
+// Content block — headline + sub + actions
+// ---------------------------------------------------------------------------
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6); // 24px between heading / sub / actions
+}
+
+// Title — the largest typographic element on the page
+.hero__title {
+  font-family: var(--font-sans);
+  font-size: var(--text-5xl);          // fluid: 64px → 128px
+  font-weight: var(--font-weight-bold, 650);
+  line-height: var(--leading-tight, 1.05);
+  letter-spacing: var(--tracking-tighter, -0.04em);
+  color: var(--color-fg);
+  text-wrap: balance;
+
+  // Allow larger sizes at XL viewports
+  @media (min-width: 1440px) {
+    font-size: clamp(5rem, 3.5rem + 5.5vw, 12rem);
+  }
+}
+
+// Sub — secondary descriptor line (subtitle, tagline, role)
+.hero__sub {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-light, 300);
+  line-height: var(--leading-relaxed, 1.7);
+  letter-spacing: var(--tracking-normal, -0.011em);
+  color: var(--color-fg-secondary);
+  max-inline-size: 60ch;
+}
+
+// Actions — horizontal button group
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4); // 16px between buttons
+  flex-wrap: wrap;
+}
+
+// Visual — the media panel (image, canvas, animation)
+.hero__visual {
+  img,
+  video,
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-lg, 12px);
+    object-fit: cover;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Layout modifiers
+// ---------------------------------------------------------------------------
+
+// ── STACKED (default, mobile-first) ──────────────────────────────────────
+// Single column: content above, visual below.
+// This is the base layout; on mobile ALL variants collapse to stacked.
+.hero--stacked {
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8); // 32px between content and visual
+  }
+}
+
+// ── DIPTYCH ───────────────────────────────────────────────────────────────
+// Equal two-panel split. Content and image share exactly 50% of the width.
+// The art term "diptych" describes two equal, related panels — appropriate
+// because both the text and the visual carry equal narrative weight.
+.hero--diptych {
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+
+    @media (min-width: 768px) {
+      grid-template-columns: 1fr 1fr; // 50/50 split
+      align-items: center;
+      gap: var(--space-12); // 48px gutter between panels
+    }
+  }
+
+  // Visually balance title size in diptych — slightly smaller than full-width
+  .hero__title {
+    @media (min-width: 768px) {
+      font-size: var(--text-4xl);
+    }
+  }
+}
+
+// ── EDITORIAL ─────────────────────────────────────────────────────────────
+// Asymmetric: content takes 60%, visual takes 40%.
+// Inspired by magazine editorial layouts where text drives the page.
+// The wider content column lets the headline breathe without being cramped.
+.hero--editorial {
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+
+    @media (min-width: 768px) {
+      grid-template-columns: 3fr 2fr; // 60% / 40%
+      align-items: start;             // align to top — editorial asymmetry
+      gap: var(--space-16);           // 64px — wider gutter for editorial feel
+    }
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 7fr 4fr; // approx 63/37 — the golden ratio split
+    }
+  }
+
+  // In editorial, the sub-headline is more prominent
+  .hero__sub {
+    font-size: var(--text-lg);
+  }
+
+  // Visual aligns to a slightly elevated position for editorial flair
+  .hero__visual {
+    @media (min-width: 768px) {
+      margin-block-start: var(--space-8); // optical offset
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Optional: full-bleed hero variant (no container-max constraint)
+// ---------------------------------------------------------------------------
+.hero--full-bleed {
+  .hero__inner {
+    max-width: none;
+    padding-inline: 0;
+  }
+}

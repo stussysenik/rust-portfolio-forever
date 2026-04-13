@@ -1,0 +1,20 @@
+# Pinned runtime dependencies for Docker / production builds.
+# Heavy ML deps (torch, onnxruntime) are excluded here to keep the image small.
+# Add them back in a separate requirements-ml.txt when model weights are ready.
+#
+# TODO: add the following when model integration is done:
+#   torch==2.2.2
+#   torchvision==0.17.2
+#   onnxruntime==1.17.3   # CPU-only; use onnxruntime-gpu for CUDA
+#   Pillow==10.3.0
+#   numpy==1.26.4
+
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.29,<1.0
+pydantic>=2.0,<3.0
+python-multipart>=0.0.9,<1.0
+
+# Test / dev (kept here for simple CI setups that use a single requirements file)
+httpx>=0.27,<1.0
+pytest>=8.0,<9.0
+pytest-asyncio>=0.23,<1.0

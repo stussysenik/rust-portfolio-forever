@@ -1,2 +1,0 @@
-fn(loco_rs::prelude::State<loco_rs::prelude::AppContext>, {type error}, {type error}) -> impl std::future::Future<Output = std::result::Result<axum::http::Response<axum_core::body::Body>, loco_rs::Error>> {controllers::content::list}
-fn(loco_rs::prelude::State<loco_rs::prelude::AppContext>, {type error}, {type error}) -> impl std::future::Future<Output = std::result::Result<axum::http::Response<axum_core::body::Body>, loco_rs::Error>> {controllers::content::list}: axum::handler::Handler<_, _>

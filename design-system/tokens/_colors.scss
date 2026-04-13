@@ -1,54 +1,262 @@
-// Design Tokens - Colors
-// GOV.UK Design System compliant, WCAG 2.2 AA
+// Dart Sass 3.x — use the sass:map module instead of global map.get()
+@use 'sass:map';
 
-:root {
-  // Primary brand colors
-  --color-primary: #1d70b8;
-  --color-primary-dark: #003078;
-  --color-primary-light: #5694ca;
-  
-  // Text colors - WCAG AA compliant
-  --color-text: #0b0c0c;           // 19.5:1 on white
-  --color-text-secondary: #505a5f; // 7.4:1 on white
-  --color-text-inverse: #ffffff;
-  
-  // Link colors
-  --color-link: #1d70b8;           // 4.6:1 on white
-  --color-link-hover: #003078;     // 11.8:1 on white
-  --color-link-visited: #4c2c92;   // 8.6:1 on white
-  --color-link-active: #0b0c0c;
-  
-  // Background colors
-  --color-background: #ffffff;
-  --color-background-secondary: #f3f2f1;
-  --color-background-dark: #0b0c0c;
-  
-  // Border colors
-  --color-border: #b1b4b6;
-  --color-border-input: #0b0c0c;
-  
-  // Focus colors (GOV.UK yellow)
-  --color-focus: #ffdd00;
-  --color-focus-text: #0b0c0c;
-  
-  // Status colors
-  --color-success: #00703c;
-  --color-error: #d4351c;
-  --color-warning: #f47738;
-  
-  // Animation accent colors
-  --color-accent-1: oklch(70% 0.15 250);
-  --color-accent-2: oklch(65% 0.18 300);
-  --color-accent-3: oklch(75% 0.12 180);
+// =============================================================================
+// DESIGN SYSTEM — Color Tokens
+// =============================================================================
+// Source: portfolio-forever/src/app.css
+//
+// The 60/30/10 color rule governs every theme:
+//   60% — background/neutral (bg, bg-alt, surface)
+//   30% — text/secondary    (fg, text-secondary, text-muted, borders)
+//   10% — accent/signal     (accent, success, warning, error)
+//
+// Colors use OKLCH where possible: oklch(lightness chroma hue)
+// All themes are scoped to [data-theme="<name>"] so switching is a single
+// attribute change on <html> or any ancestor element.
+//
+// Semantic layer:
+//   --color-bg          primary page background (60%)
+//   --color-bg-alt      secondary/alternate background
+//   --color-surface     elevated surface (cards, modals)
+//   --color-fg          primary text (30%)
+//   --color-muted       secondary/muted text
+//   --color-border      default border color
+//   --color-accent      interactive accent (10%)
+//   --color-link        hyperlink color
+//   --color-link-hover  hyperlink hover color
+//   --color-success     positive feedback
+//   --color-warning     cautionary feedback
+//   --color-error       negative feedback
+// =============================================================================
+
+// ---------------------------------------------------------------------------
+// SCSS Maps — primitive palette per theme
+// These maps are the canonical source of truth; CSS custom properties are
+// emitted from them below via the [data-theme] selectors.
+// ---------------------------------------------------------------------------
+
+$theme-colors: (
+  // ── MINIMAL (default) ──────────────────────────────────────────────────
+  // Warm-neutral light. OKLCH warm whites, near-black text, blue accent.
+  // Inspired by DeepMind / Renaissance Tech refined minimalism.
+  minimal: (
+    bg:             oklch(0.985 0.002 80),   // #FAFAF9 — warm off-white
+    bg-alt:         oklch(0.970 0.002 80),   // #F5F5F4
+    surface:        oklch(1.000 0 0),        // #FFFFFF
+    surface-raised: oklch(1.000 0 0),        // #FFFFFF
+    fg:             oklch(0.145 0.005 285),  // #1A1A1A — near-black
+    fg-secondary:   oklch(0.365 0.005 285),  // #525252
+    fg-muted:       oklch(0.485 0.005 285),  // #737373
+    fg-subtle:      oklch(0.670 0.005 285),  // #A3A3A3
+    accent:         oklch(0.546 0.245 264),  // #2563EB — electric blue
+    accent-hover:   oklch(0.488 0.243 264),  // #1D4ED8
+    accent-subtle:  oklch(0.932 0.042 264),  // #DBEAFE
+    border:         oklch(0.910 0.002 80),   // #E5E5E5
+    border-strong:  oklch(0.670 0.005 285),  // #A3A3A3
+    border-subtle:  oklch(0.970 0.002 80),   // #F5F5F4
+    link:           oklch(0.546 0.245 264),  // same as accent
+    link-hover:     oklch(0.488 0.243 264),
+    success:        oklch(0.560 0.140 160),  // green
+    warning:        oklch(0.780 0.160 80),   // amber
+    error:          oklch(0.560 0.200 25),   // red
+  ),
+
+  // ── STUDIO ─────────────────────────────────────────────────────────────
+  // True achromatic (R=G=B, zero chroma). Color = data, never decoration.
+  // APCA Lc 90+ body text. ARRI/Leica/Hasselblad-grade neutral palette.
+  studio: (
+    bg:             #FAFAFA,
+    bg-alt:         #F5F5F5,
+    surface:        #FFFFFF,
+    surface-raised: #FFFFFF,
+    fg:             #111111,    // APCA Lc 97
+    fg-secondary:   #555555,    // APCA Lc 66
+    fg-muted:       #888888,    // APCA Lc 42
+    fg-subtle:      #BBBBBB,    // APCA Lc 22
+    accent:         #333333,    // functional only, no decorative chroma
+    accent-hover:   #111111,
+    accent-subtle:  #F0F0F0,
+    border:         #E8E8E8,
+    border-strong:  #AAAAAA,
+    border-subtle:  #F0F0F0,
+    link:           #333333,
+    link-hover:     #111111,
+    success:        oklch(0.560 0.140 160),
+    warning:        oklch(0.780 0.160 80),
+    error:          oklch(0.560 0.200 25),
+  ),
+
+  // ── DARKROOM ────────────────────────────────────────────────────────────
+  // Reference dark. ~5 cd/m² surround. True neutral R=G=B achromatic.
+  // Cyan accent for navigation signals — high-visibility at low luminance.
+  darkroom: (
+    bg:             #141414,    // ~5 cd/m² target
+    bg-alt:         #0F0F0F,
+    surface:        #1C1C1C,
+    surface-raised: #242424,
+    fg:             #E8E8E8,    // APCA Lc 89 on #141414
+    fg-secondary:   #A0A0A0,    // APCA Lc 61
+    fg-muted:       #737373,    // APCA Lc 38
+    fg-subtle:      #4A4A4A,    // APCA Lc 18
+    accent:         oklch(0.840 0.160 196), // #00D9FF — cyan signal
+    accent-hover:   oklch(0.870 0.130 196), // #33E0FF
+    accent-subtle:  oklch(0.170 0.040 196), // #0A1E24
+    border:         #2A2A2A,
+    border-strong:  #4A4A4A,
+    border-subtle:  #1C1C1C,
+    link:           oklch(0.840 0.160 196),
+    link-hover:     oklch(0.870 0.130 196),
+    success:        oklch(0.700 0.160 160),
+    warning:        oklch(0.820 0.160 80),
+    error:          oklch(0.650 0.200 25),
+  ),
+
+  // ── ACCESSIBLE ──────────────────────────────────────────────────────────
+  // WCAG 2.2 AAA minimum. Max contrast. No reliance on color alone.
+  // Passes prefers-contrast: more and prefers-high-contrast checks.
+  accessible: (
+    bg:             #FFFFFF,
+    bg-alt:         #F5F5F5,
+    surface:        #FFFFFF,
+    surface-raised: #F5F5F5,
+    fg:             #000000,    // 21:1 on white — perfect contrast
+    fg-secondary:   #333333,    // 12.6:1
+    fg-muted:       #4D4D4D,    // 9.4:1
+    fg-subtle:      #666666,    // 5.7:1 — still AAA large text
+    accent:         #0066CC,    // 4.5:1+ (AA) — deep blue
+    accent-hover:   #0052A3,    // darker on hover
+    accent-subtle:  #E6F0FF,
+    border:         #333333,    // high-vis border
+    border-strong:  #000000,
+    border-subtle:  #CCCCCC,
+    link:           #0066CC,
+    link-hover:     #0052A3,
+    success:        #007700,    // pure green — distinguishable
+    warning:        #886600,    // dark gold — not relying on color alone
+    error:          #CC0000,    // deep red
+  ),
+);
+
+// ---------------------------------------------------------------------------
+// Emit CSS custom properties per [data-theme] selector
+// ---------------------------------------------------------------------------
+
+// Minimal is the default — set on :root so it applies without any attribute
+:root,
+[data-theme="minimal"] {
+  // 60% — backgrounds
+  --color-bg:             #{map.get(map.get($theme-colors, minimal), bg)};
+  --color-bg-alt:         #{map.get(map.get($theme-colors, minimal), bg-alt)};
+  --color-surface:        #{map.get(map.get($theme-colors, minimal), surface)};
+  --color-surface-raised: #{map.get(map.get($theme-colors, minimal), surface-raised)};
+
+  // 30% — text hierarchy
+  --color-fg:             #{map.get(map.get($theme-colors, minimal), fg)};
+  --color-fg-secondary:   #{map.get(map.get($theme-colors, minimal), fg-secondary)};
+  --color-muted:          #{map.get(map.get($theme-colors, minimal), fg-muted)};
+  --color-fg-subtle:      #{map.get(map.get($theme-colors, minimal), fg-subtle)};
+
+  // borders
+  --color-border:         #{map.get(map.get($theme-colors, minimal), border)};
+  --color-border-strong:  #{map.get(map.get($theme-colors, minimal), border-strong)};
+  --color-border-subtle:  #{map.get(map.get($theme-colors, minimal), border-subtle)};
+
+  // 10% — accent & signals
+  --color-accent:         #{map.get(map.get($theme-colors, minimal), accent)};
+  --color-accent-hover:   #{map.get(map.get($theme-colors, minimal), accent-hover)};
+  --color-accent-subtle:  #{map.get(map.get($theme-colors, minimal), accent-subtle)};
+
+  // links
+  --color-link:           #{map.get(map.get($theme-colors, minimal), link)};
+  --color-link-hover:     #{map.get(map.get($theme-colors, minimal), link-hover)};
+
+  // semantic status colors
+  --color-success:        #{map.get(map.get($theme-colors, minimal), success)};
+  --color-warning:        #{map.get(map.get($theme-colors, minimal), warning)};
+  --color-error:          #{map.get(map.get($theme-colors, minimal), error)};
+
+  // focus ring — WCAG 2.2 AA 3:1 minimum (section 1.4.11)
+  --color-focus-ring:     oklch(0.780 0.200 90); // gold — visible on both light & dark
+  --color-focus-text:     oklch(0.145 0.005 285);
 }
 
-// Dark mode support
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-text: #ffffff;
-    --color-text-secondary: #b1b4b6;
-    --color-background: #0b0c0c;
-    --color-background-secondary: #1d1d1d;
-    --color-border: #505a5f;
+[data-theme="studio"] {
+  --color-bg:             #{map.get(map.get($theme-colors, studio), bg)};
+  --color-bg-alt:         #{map.get(map.get($theme-colors, studio), bg-alt)};
+  --color-surface:        #{map.get(map.get($theme-colors, studio), surface)};
+  --color-surface-raised: #{map.get(map.get($theme-colors, studio), surface-raised)};
+  --color-fg:             #{map.get(map.get($theme-colors, studio), fg)};
+  --color-fg-secondary:   #{map.get(map.get($theme-colors, studio), fg-secondary)};
+  --color-muted:          #{map.get(map.get($theme-colors, studio), fg-muted)};
+  --color-fg-subtle:      #{map.get(map.get($theme-colors, studio), fg-subtle)};
+  --color-border:         #{map.get(map.get($theme-colors, studio), border)};
+  --color-border-strong:  #{map.get(map.get($theme-colors, studio), border-strong)};
+  --color-border-subtle:  #{map.get(map.get($theme-colors, studio), border-subtle)};
+  --color-accent:         #{map.get(map.get($theme-colors, studio), accent)};
+  --color-accent-hover:   #{map.get(map.get($theme-colors, studio), accent-hover)};
+  --color-accent-subtle:  #{map.get(map.get($theme-colors, studio), accent-subtle)};
+  --color-link:           #{map.get(map.get($theme-colors, studio), link)};
+  --color-link-hover:     #{map.get(map.get($theme-colors, studio), link-hover)};
+  --color-success:        #{map.get(map.get($theme-colors, studio), success)};
+  --color-warning:        #{map.get(map.get($theme-colors, studio), warning)};
+  --color-error:          #{map.get(map.get($theme-colors, studio), error)};
+}
+
+[data-theme="darkroom"] {
+  --color-bg:             #{map.get(map.get($theme-colors, darkroom), bg)};
+  --color-bg-alt:         #{map.get(map.get($theme-colors, darkroom), bg-alt)};
+  --color-surface:        #{map.get(map.get($theme-colors, darkroom), surface)};
+  --color-surface-raised: #{map.get(map.get($theme-colors, darkroom), surface-raised)};
+  --color-fg:             #{map.get(map.get($theme-colors, darkroom), fg)};
+  --color-fg-secondary:   #{map.get(map.get($theme-colors, darkroom), fg-secondary)};
+  --color-muted:          #{map.get(map.get($theme-colors, darkroom), fg-muted)};
+  --color-fg-subtle:      #{map.get(map.get($theme-colors, darkroom), fg-subtle)};
+  --color-border:         #{map.get(map.get($theme-colors, darkroom), border)};
+  --color-border-strong:  #{map.get(map.get($theme-colors, darkroom), border-strong)};
+  --color-border-subtle:  #{map.get(map.get($theme-colors, darkroom), border-subtle)};
+  --color-accent:         #{map.get(map.get($theme-colors, darkroom), accent)};
+  --color-accent-hover:   #{map.get(map.get($theme-colors, darkroom), accent-hover)};
+  --color-accent-subtle:  #{map.get(map.get($theme-colors, darkroom), accent-subtle)};
+  --color-link:           #{map.get(map.get($theme-colors, darkroom), link)};
+  --color-link-hover:     #{map.get(map.get($theme-colors, darkroom), link-hover)};
+  --color-success:        #{map.get(map.get($theme-colors, darkroom), success)};
+  --color-warning:        #{map.get(map.get($theme-colors, darkroom), warning)};
+  --color-error:          #{map.get(map.get($theme-colors, darkroom), error)};
+  // In darkroom the focus ring flips to a brighter token
+  --color-focus-ring:     oklch(0.840 0.160 196); // cyan — matches accent
+  --color-focus-text:     #141414;
+}
+
+[data-theme="accessible"] {
+  --color-bg:             #{map.get(map.get($theme-colors, accessible), bg)};
+  --color-bg-alt:         #{map.get(map.get($theme-colors, accessible), bg-alt)};
+  --color-surface:        #{map.get(map.get($theme-colors, accessible), surface)};
+  --color-surface-raised: #{map.get(map.get($theme-colors, accessible), surface-raised)};
+  --color-fg:             #{map.get(map.get($theme-colors, accessible), fg)};
+  --color-fg-secondary:   #{map.get(map.get($theme-colors, accessible), fg-secondary)};
+  --color-muted:          #{map.get(map.get($theme-colors, accessible), fg-muted)};
+  --color-fg-subtle:      #{map.get(map.get($theme-colors, accessible), fg-subtle)};
+  --color-border:         #{map.get(map.get($theme-colors, accessible), border)};
+  --color-border-strong:  #{map.get(map.get($theme-colors, accessible), border-strong)};
+  --color-border-subtle:  #{map.get(map.get($theme-colors, accessible), border-subtle)};
+  --color-accent:         #{map.get(map.get($theme-colors, accessible), accent)};
+  --color-accent-hover:   #{map.get(map.get($theme-colors, accessible), accent-hover)};
+  --color-accent-subtle:  #{map.get(map.get($theme-colors, accessible), accent-subtle)};
+  --color-link:           #{map.get(map.get($theme-colors, accessible), link)};
+  --color-link-hover:     #{map.get(map.get($theme-colors, accessible), link-hover)};
+  --color-success:        #{map.get(map.get($theme-colors, accessible), success)};
+  --color-warning:        #{map.get(map.get($theme-colors, accessible), warning)};
+  --color-error:          #{map.get(map.get($theme-colors, accessible), error)};
+  // AAA focus ring: high-contrast black outline
+  --color-focus-ring:     #000000;
+  --color-focus-text:     #000000;
+
+  // When the OS requests high contrast, enforce maximum contrast
+  @media (prefers-contrast: more) {
+    --color-muted:         #4D4D4D;
+    --color-fg-subtle:     #333333;
+    --color-border:        #000000;
+    --color-border-subtle: #333333;
   }
 }

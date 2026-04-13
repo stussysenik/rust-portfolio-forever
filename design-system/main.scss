@@ -1,26 +1,43 @@
-// Portfolio Design System
-// GOV.UK Design System + WCAG 2.2 AA compliant
+// =============================================================================
+// DESIGN SYSTEM — Main Entry Point
+// =============================================================================
+// Import order matters: tokens must be loaded before globals, globals before
+// atoms, atoms before molecules, molecules before organisms. Each layer
+// consumes CSS custom properties defined by the layer above it.
+//
+// Consumers: import this single file to get the full design system.
+//   @use 'design-system/main';         (SCSS module system)
+//   @import 'design-system/main';      (legacy @import — still works)
+//
+// To cherry-pick specific layers, import the individual partials directly.
+// =============================================================================
 
-// Tokens
-@import 'tokens/colors';
-@import 'tokens/typography';
-@import 'tokens/spacing';
+// ── Layer 0: Design Tokens ──────────────────────────────────────────────────
+// OKLCH color palettes for 4 themes, fluid type scale, 8px spacing grid,
+// motion duration + easing tokens.
+@forward 'tokens/index';
 
-// Atoms
-@import 'atoms/buttons';
-@import 'atoms/forms';
-@import 'atoms/links';
+// ── Layer 1: Global ─────────────────────────────────────────────────────────
+// CSS reset (box-model, lists, media, form inheritance) followed by base
+// styles that wire the token system to html/body and add WCAG focus management.
+@forward 'global/reset';
+@forward 'global/base';
 
-// Molecules
-@import 'molecules/cards';
-@import 'molecules/navigation';
+// ── Layer 2: Atoms ──────────────────────────────────────────────────────────
+// Single-responsibility UI primitives. Each file = one component class.
+@forward 'atoms/button';
+@forward 'atoms/input';
+@forward 'atoms/link';
+@forward 'atoms/badge';
 
-// Organisms
-@import 'organisms/header';
-@import 'organisms/hero';
-@import 'organisms/footer';
+// ── Layer 3: Molecules ──────────────────────────────────────────────────────
+// Compositions of 2–4 atoms that together form a distinct UI pattern.
+@forward 'molecules/card';
+@forward 'molecules/nav-item';
+@forward 'molecules/form-field';
 
-// Global styles
-@import 'global/base';
-@import 'global/utilities';
-@import 'global/accessibility';
+// ── Layer 4: Organisms ──────────────────────────────────────────────────────
+// Full page sections that compose molecules and atoms into complete regions.
+@forward 'organisms/nav';
+@forward 'organisms/hero';
+@forward 'organisms/footer';

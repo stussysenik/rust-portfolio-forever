@@ -1,0 +1,206 @@
+// =============================================================================
+// DESIGN SYSTEM — Nav Organism
+// =============================================================================
+// .nav                 — top-level navigation container
+// .nav__inner          — max-width wrapper + horizontal padding
+// .nav__logo           — site logo/brand mark
+// .nav__list           — horizontal link list (desktop)
+// .nav__item           — list item wrapping a .nav-item molecule
+// .nav__actions        — right-side CTAs (theme toggle, CTA button)
+// .nav__mobile-toggle  — hamburger button (mobile only)
+// .nav__mobile-menu    — mobile menu overlay
+//
+// Responsive strategy:
+//   mobile (<768px): logo + hamburger only; links in a slide-down overlay
+//   tablet (≥768px): logo + all links inline + actions
+//
+// Sticky behaviour is opt-in via .nav--sticky modifier.
+//
+// WCAG 2.2:
+//   2.4.1  — skip link in _base.scss precedes this nav
+//   4.1.2  — aria-label="Main navigation" on <nav>
+//   2.4.7  — focus visible on all interactive children
+//   2.1.1  — all menu items keyboard accessible
+// =============================================================================
+
+// ---------------------------------------------------------------------------
+// Nav — the <nav> element itself
+// ---------------------------------------------------------------------------
+.nav {
+  // Sits on the surface token — slightly elevated from page background
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+
+  // Full-width band
+  width: 100%;
+
+  // Transitions for theme change
+  transition:
+    background-color var(--dur-slow) var(--ease-standard),
+    border-color     var(--dur-slow) var(--ease-standard);
+}
+
+// Sticky modifier — keep nav in view while scrolling
+.nav--sticky {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky, 200);
+
+  // Subtle frosted glass on browsers that support it
+  @supports (backdrop-filter: blur(12px)) {
+    background-color: color-mix(in oklch, var(--color-surface) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Inner wrapper — constrains to container width
+// ---------------------------------------------------------------------------
+.nav__inner {
+  max-width: var(--container-max, 1600px);
+  margin-inline: auto;
+  padding-inline: var(--container-padding, var(--space-sm));
+
+  // Horizontal layout: logo | links | actions
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+
+  // Nav height — comfortable for mouse and touch
+  min-height: 64px;
+}
+
+// ---------------------------------------------------------------------------
+// Logo / brand
+// ---------------------------------------------------------------------------
+.nav__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  color: var(--color-fg);
+  font-weight: var(--font-weight-semibold, 550);
+  font-size: var(--text-base);
+  flex-shrink: 0; // never let the logo wrap or compress
+}
+
+// ---------------------------------------------------------------------------
+// Link list — hidden on mobile, visible on tablet+
+// ---------------------------------------------------------------------------
+.nav__list {
+  display: none;         // hidden on mobile
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  @media (min-width: 768px) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);  // 4px between items (nav-item has its own padding)
+  }
+}
+
+// Nav list item — thin wrapper around .nav-item molecule
+.nav__item {
+  display: flex;
+  align-items: center;
+}
+
+// ---------------------------------------------------------------------------
+// Actions slot — theme toggle, CTA button, etc.
+// ---------------------------------------------------------------------------
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+// ---------------------------------------------------------------------------
+// Mobile toggle — hamburger button, visible only on mobile
+// ---------------------------------------------------------------------------
+.nav__mobile-toggle {
+  display: flex;         // visible on mobile
+  align-items: center;
+  justify-content: center;
+
+  // Touch target
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md, 8px);
+
+  // Reset button styles
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-fg-secondary);
+
+  transition: color var(--dur-fast) var(--ease-standard);
+
+  &:hover { color: var(--color-fg); }
+
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    pointer-events: none;
+  }
+
+  @media (min-width: 768px) {
+    display: none;        // hidden on tablet+
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Mobile menu overlay
+// Hidden by default; toggled open via aria-expanded on the toggle button
+// and a corresponding [aria-hidden="false"] / .nav__mobile-menu--open class.
+// ---------------------------------------------------------------------------
+.nav__mobile-menu {
+  // Full-width panel below the nav bar
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;            // anchors to bottom edge of .nav--sticky
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-4) var(--container-padding, var(--space-sm));
+  padding-block-end: var(--space-6);
+
+  // Collapse animation — max-height trick is accessibility-safe when combined
+  // with visibility:hidden (AT ignores hidden content)
+  overflow: hidden;
+  max-height: 0;
+  visibility: hidden;
+  transition:
+    max-height   var(--dur-base) var(--ease-decelerate),
+    visibility   0s var(--dur-base); // delay visibility until transition ends
+
+  // Open state
+  &.nav__mobile-menu--open,
+  &[aria-hidden="false"] {
+    max-height: 100vh;
+    visibility: visible;
+    transition:
+      max-height var(--dur-base) var(--ease-decelerate),
+      visibility 0s;
+  }
+
+  @media (min-width: 768px) {
+    display: none;        // never shown on tablet+
+  }
+
+  // Mobile link list — vertical stack
+  .nav__list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+
+    .nav-item {
+      width: 100%;
+      border-radius: var(--radius-md, 8px);
+    }
+  }
+}

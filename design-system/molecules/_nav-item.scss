@@ -1,0 +1,111 @@
+// =============================================================================
+// DESIGN SYSTEM — Nav Item Molecule
+// =============================================================================
+// .nav-item            — single navigation link (anchor or button)
+// .nav-item--active    — current page/section indicator
+// .nav-item--icon      — icon-only nav item (requires aria-label)
+//
+// Nav items are the building blocks used inside .nav (organisms/_nav.scss).
+// They can also be used in sidebars, tab bars, and breadcrumbs.
+//
+// A "molecule" because it composes:
+//   - An anchor or button (atom) + optional badge/icon (atoms)
+//   - Active state indicator (via CSS — no JS class needed for :is([aria-current]))
+//
+// WCAG 2.2 coverage:
+//   2.4.7  — :focus-visible ring
+//   4.1.2  — aria-current="page" for active state (use instead of .--active
+//             when possible; .--active is a fallback for JS-driven routing)
+// =============================================================================
+
+// ---------------------------------------------------------------------------
+// Base nav item
+// Nav items are <a> or <button> elements that fill a nav list item.
+// ---------------------------------------------------------------------------
+.nav-item {
+  // Display — block fills the list item; flex aligns icon + label
+  display:         inline-flex;
+  align-items:     center;
+  gap:             var(--space-2); // 8px between icon and text
+
+  // Sizing — meet touch target requirements
+  padding-inline:  var(--space-4);  // 16px
+  padding-block:   var(--space-2);  // 8px
+  min-height:      44px;            // WCAG 2.5.5
+
+  // Typography
+  font-family:     var(--font-sans);
+  font-size:       var(--text-sm);
+  font-weight:     var(--font-weight-medium, 450);
+  line-height:     1;
+  letter-spacing:  var(--tracking-normal, -0.011em);
+  text-decoration: none;
+  white-space:     nowrap;
+
+  // Colors — muted at rest, full fg on hover
+  color: var(--color-fg-secondary);
+
+  // Shape
+  border-radius: var(--radius-md, 8px);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+
+  // Transitions
+  transition:
+    color            var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard);
+
+  // Hover
+  &:hover {
+    color: var(--color-fg);
+    background-color: var(--color-bg-alt);
+  }
+
+  // Active (press)
+  &:active {
+    background-color: var(--color-accent-subtle);
+    color: var(--color-accent);
+  }
+
+  // Active page — via aria-current attribute (preferred over class)
+  &[aria-current="page"],
+  &[aria-current="true"],
+  &.nav-item--active {
+    color: var(--color-accent);
+    font-weight: var(--font-weight-semibold, 550);
+
+    // Subtle left accent bar — visual indicator not relying on color alone
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block: 25%; // center the bar vertically (25% top → 25% bottom = 50% height)
+      width: 2px;
+      background-color: var(--color-accent);
+      border-radius: 0 var(--radius-full) var(--radius-full) 0;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// .nav-item--icon — icon-only nav item
+// Must have a visually hidden label or aria-label for screen readers.
+//
+// Usage:
+//   <a class="nav-item nav-item--icon" href="…" aria-label="GitHub">
+//     <svg>…</svg>
+//   </a>
+// ---------------------------------------------------------------------------
+.nav-item--icon {
+  padding-inline: var(--space-3); // 12px — square-ish for icon
+  gap: 0;
+
+  svg {
+    width:  1.25rem;  // 20px
+    height: 1.25rem;
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,106 @@
+// =============================================================================
+// DESIGN SYSTEM — Motion Tokens
+// =============================================================================
+// Source: portfolio-forever/src/app.css  (--duration-* and --easing-* tokens)
+//
+// Three-tier duration ladder:
+//   fast  (150ms) — micro-interactions: button press, tooltip, toggle
+//   base  (300ms) — standard transitions: panel open, menu slide
+//   slow  (500ms) — intentional transitions: page enter, modal backdrop
+//
+// Easing curves follow Material Design motion principles:
+//   standard     — default: gradual ease-in, sharp ease-out (most common)
+//   decelerate   — element entering the screen (decelerating to rest)
+//   accelerate   — element leaving the screen (accelerating away)
+//   spring       — overshoot/bounce for delight moments
+//
+// Accessibility: prefers-reduced-motion collapses all durations to 0ms
+// and flattens spring/overshoot easing. This is a hard stop — no "reduced"
+// motion, full stop — per WCAG 2.2 success criterion 2.3.3 (AAA).
+// =============================================================================
+
+:root {
+  // ---------------------------------------------------------------------------
+  // Duration tokens
+  // ---------------------------------------------------------------------------
+  --dur-instant:  50ms;   // imperceptible — state flag changes
+  --dur-fast:    150ms;   // micro-interactions (button tap, badge toggle)
+  --dur-base:    300ms;   // standard transitions (panels, menus, tooltips)
+  --dur-slow:    500ms;   // intentional transitions (modals, page sections)
+  --dur-slower:  700ms;   // ambient / decorative (hero entry, loaders)
+
+  // Source-project aliases — kept for migration compatibility
+  --duration-instant: var(--dur-instant);
+  --duration-fast:    var(--dur-fast);
+  --duration-normal:  var(--dur-base);
+  --duration-slow:    var(--dur-slow);
+  --duration-slower:  var(--dur-slower);
+
+  // ---------------------------------------------------------------------------
+  // Easing tokens
+  //
+  // Each curve is defined as a cubic-bezier function.
+  // References:
+  //   standard    — cubic-bezier(0.25, 0.1, 0.25, 1)  ← CSS default "ease"
+  //   decelerate  — cubic-bezier(0.00, 0.0, 0.20, 1)  ← fast start, slow end
+  //   accelerate  — cubic-bezier(0.40, 0.0, 1.00, 1)  ← slow start, fast end
+  //   spring      — cubic-bezier(0.34, 1.56, 0.64, 1) ← overshoot/bounce
+  // ---------------------------------------------------------------------------
+  --ease-standard:   cubic-bezier(0.25, 0.10, 0.25, 1.00);
+  --ease-decelerate: cubic-bezier(0.00, 0.00, 0.20, 1.00);
+  --ease-accelerate: cubic-bezier(0.40, 0.00, 1.00, 1.00);
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1.00);
+
+  // Source-project alias
+  --easing:        var(--ease-standard);
+  --easing-out:    var(--ease-decelerate);
+  --easing-bounce: var(--ease-spring);
+}
+
+// ---------------------------------------------------------------------------
+// prefers-reduced-motion — WCAG 2.2 SC 2.3.3
+//
+// When the OS "Reduce Motion" setting is on, we collapse all durations to
+// effectively zero. This does NOT simply slow things down — it removes them.
+// Easing curves are replaced with linear so any residual transition (e.g.
+// opacity) happens instantaneously without the overshoot of a spring curve.
+//
+// Use this pattern in component files:
+//   transition: opacity var(--dur-base) var(--ease-standard);
+// …and reduced motion collapses it automatically via these overrides.
+// ---------------------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant:  0ms;
+    --dur-fast:     0ms;
+    --dur-base:     0ms;
+    --dur-slow:     0ms;
+    --dur-slower:   0ms;
+
+    // Aliases also need zeroing
+    --duration-instant: 0ms;
+    --duration-fast:    0ms;
+    --duration-normal:  0ms;
+    --duration-slow:    0ms;
+    --duration-slower:  0ms;
+
+    // Flatten all easing to linear so zero-duration transitions don't
+    // produce unexpected overshoot frames
+    --ease-standard:   linear;
+    --ease-decelerate: linear;
+    --ease-accelerate: linear;
+    --ease-spring:     linear;
+    --easing:          linear;
+    --easing-out:      linear;
+    --easing-bounce:   linear;
+  }
+
+  // Belt-and-suspenders: any animation or transition left without a token
+  // is also caught here
+  *, *::before, *::after {
+    animation-duration:        0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration:       0.01ms !important;
+    scroll-behavior:           auto !important;
+  }
+}

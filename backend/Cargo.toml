@@ -1,77 +1,66 @@
-# Loco.rs Backend - Rails-like framework in Rust
+# Backend — Axum + SeaORM + Tokio
+#
+# Decision: Loco.rs was removed in favour of plain Axum.
+# Reason: Loco 0.16 changed its internal API (boot_db signature, StartMode variants)
+# making the existing scaffolding fail to compile without non-trivial surgery.
+# Plain Axum gives us full control, zero framework magic, and compiles immediately
+# against stable crate versions. We can layer Loco back on later if desired.
+
 [package]
 name = "portfolio-backend"
 version = "0.1.0"
 edition = "2021"
-authors = ["Stüssy Senik <portfolio@example.com>"]
-description = "WASM-first portfolio backend with Loco.rs"
+description = "Portfolio API server — Axum + SeaORM + Tokio"
+authors = ["Senik <portfolio@example.com>"]
 license = "MIT"
-
-[dependencies]
-# Loco.rs - Rails-like framework
-loco-rs = { version = "0.16", default-features = false, features = ["cli", "with-db"] }
-
-# Async runtime
-tokio = { version = "1.35", features = ["full"] }
-async-trait = "0.1"
-
-# Web framework
-axum = "0.8"
-axum-extra = "0.10"
-tower = "0.5"
-tower-http = { version = "0.6", features = ["cors", "fs", "trace"] }
-
-# Serialization
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
-
-# Database
-sea-orm = { version = "1.1", features = ["sqlx-postgres", "sqlx-sqlite", "runtime-tokio-rustls", "macros"] }
-migration = { path = "migration" }
-
-# Authentication
-jsonwebtoken = "10.0"
-bcrypt = "0.15"
-
-# Validation
-validator = { version = "0.19", features = ["derive"] }
-
-# Error handling
-thiserror = "2.0"
-anyhow = "1.0"
-
-# Logging
-tracing = "0.1"
-tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
-
-# Configuration
-config = "0.15"
-dotenvy = "0.15"
-
-# Time
-chrono = { version = "0.4", features = ["serde"] }
-
-# UUID
-uuid = { version = "1.8", features = ["v4", "serde"] }
-
-# Regex
-regex = "1.10"
-
-# HTTP client
-reqwest = { version = "0.12", features = ["json", "rustls-tls"] }
-
-# Shared types
-shared = { path = "../shared" }
-
-[dev-dependencies]
-loco-rs = { version = "0.16", features = ["testing", "with-db"] }
-serial_test = "3.1"
-insta = { version = "1.47", features = ["redactions", "yaml"] }
+default-run = "portfolio-backend"
 
 [[bin]]
-name = "portfolio-cli"
-path = "src/bin/main.rs"
+name = "portfolio-backend"
+path = "src/main.rs"
 
-[lib]
-name = "portfolio_backend"
-path = "src/lib.rs"
+[dependencies]
+# ── Async runtime ──────────────────────────────────────────────────────────
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal"] }
+
+# ── Web framework ──────────────────────────────────────────────────────────
+axum = { version = "0.7", features = ["macros"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+
+# ── Serialisation ─────────────────────────────────────────────────────────
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# ── Database ──────────────────────────────────────────────────────────────
+sea-orm = { version = "1", features = [
+    "sqlx-postgres",
+    "runtime-tokio-rustls",
+    "macros",
+] }
+
+# ── Migrations ────────────────────────────────────────────────────────────
+migration = { path = "migration" }
+
+# ── Error handling ────────────────────────────────────────────────────────
+thiserror = "1"
+anyhow = "1"
+
+# ── Logging / tracing ─────────────────────────────────────────────────────
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# ── Utilities ─────────────────────────────────────────────────────────────
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+dotenvy = "0.15"
+
+# ── Shared types (workspace sibling) ──────────────────────────────────────
+portfolio-shared = { path = "../shared" }
+
+[dev-dependencies]
+# Axum test utilities live in axum itself (TestClient via axum::test_helpers)
+# For integration tests we use tower::ServiceExt to drive the router in-process.
+tower = { version = "0.4", features = ["util"] }
+http-body-util = "0.1"
+hyper = { version = "1", features = ["full"] }

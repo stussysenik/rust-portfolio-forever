@@ -1,0 +1,156 @@
+/* -----------------------------------------------------------------------
+   Base reset + system font stack
+   ----------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-bg:   #ffffff;
+  --color-text: #111111;
+  --color-muted:#666666;
+  --color-accent:#0066cc;
+  --font-body:  system-ui, sans-serif;
+  --space-md:   1rem;
+  --space-lg:   2rem;
+}
+
+html { font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* -----------------------------------------------------------------------
+   Theme overrides via data-theme attribute (set on <html> by Leptos)
+   ----------------------------------------------------------------------- */
+[data-theme="darkroom"] {
+  --color-bg:    #111111;
+  --color-text:  #eeeeee;
+  --color-muted: #999999;
+  --color-accent:#66aaff;
+}
+
+[data-theme="studio"] {
+  --color-bg:    #f5f0eb;
+  --color-text:  #1a1a1a;
+  --color-accent:#c94040;
+}
+
+[data-theme="accessible"] {
+  --color-bg:    #ffffff;
+  --color-text:  #000000;
+  --color-accent:#0000cc;
+  font-size: 18px;
+}
+
+/* -----------------------------------------------------------------------
+   Font overrides via data-font attribute
+   ----------------------------------------------------------------------- */
+[data-font="jetbrains-mono"] { font-family: 'JetBrains Mono', monospace; }
+[data-font="crimson-pro"]    { font-family: 'Crimson Pro', serif; }
+[data-font="fira-code"]      { font-family: 'Fira Code', monospace; }
+[data-font="space-grotesk"]  { font-family: 'Space Grotesk', sans-serif; }
+
+/* -----------------------------------------------------------------------
+   App shell
+   ----------------------------------------------------------------------- */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* -----------------------------------------------------------------------
+   Header + nav
+   ----------------------------------------------------------------------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--color-muted);
+  flex-wrap: wrap;
+}
+
+.site-logo {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.site-nav { flex: 1; }
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  transition: color 0.15s;
+}
+.nav-list a:hover,
+.nav-list a[aria-current="page"] { color: var(--color-accent); }
+
+/* -----------------------------------------------------------------------
+   Controls (theme / font selects)
+   ----------------------------------------------------------------------- */
+.header-controls { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+.switcher-label {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.theme-select,
+.font-select {
+  font-size: 0.75rem;
+  border: 1px solid var(--color-muted);
+  background: var(--color-bg);
+  color: var(--color-text);
+  padding: 0.125rem 0.25rem;
+  border-radius: 3px;
+}
+
+/* -----------------------------------------------------------------------
+   Main content area
+   ----------------------------------------------------------------------- */
+.site-main {
+  flex: 1;
+  padding: var(--space-lg);
+  max-width: 64rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* -----------------------------------------------------------------------
+   Page placeholders
+   ----------------------------------------------------------------------- */
+.page h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+.page p   { color: var(--color-muted); margin-bottom: 1rem; }
+.page a   { color: var(--color-accent); }
+
+/* -----------------------------------------------------------------------
+   Footer
+   ----------------------------------------------------------------------- */
+.site-footer {
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--color-muted);
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+.site-footer a { color: var(--color-accent); }

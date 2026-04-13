@@ -1,0 +1,285 @@
+# Legacy OpenAPI reference — kept for historical schema inspiration. The authoritative specs now live in openspec/specs/.
+
+# OpenSpec Portfolio Specification
+# Version: 1.0.0
+# Description: Complete portfolio system specification for hiring at top-tier companies
+
+openapi: 3.1.0
+info:
+  title: Portfolio WASM-First API
+  version: 1.0.0
+  description: |
+    A comprehensive portfolio system showcasing:
+    - Rust/Loco.rs backend with type-safe APIs
+    - WASM-first frontend with Leptos + Svelte 5
+    - Real-time features via Python (ML/CV) and Elixir (Phoenix)
+    - GPU-accelerated animations (Metal, WebGPU, WebGL)
+    - Domain expertise: AI/ML, Computer Vision, Computer Graphics, Filmmaking
+    - Low-latency software architecture
+    - Accessibility-first (GOV.UK Design System, WCAG 2.2 AA)
+    - Enterprise-ready (SOC 2, B2B features)
+  contact:
+    name: Stüssy Senik
+    url: https://stussysenik.com
+  x-voice: "Creative technologist with deep expertise in visual interaction, real-time systems, and AI/ML"
+  x-target-companies:
+    - OpenAI
+    - Ramp
+    - Windmill
+    - Apple (Experience Design Engineering)
+    - Google (Mobile Team)
+    - Meta (AI/ML, Computer Vision)
+    - Pixar/ILM (Computer Graphics, Filmmaking)
+    - Figma (Design Engineering)
+
+servers:
+  - url: https://api.stussysenik.com/v1
+    description: Production
+  - url: http://localhost:3000/v1
+    description: Local development
+
+tags:
+  - name: Content
+    description: Portfolio content management
+  - name: Realtime
+    description: Real-time collaboration and ML inference
+  - name: Animation
+    description: GPU animation engine control
+  - name: Admin
+    description: CMS and configuration
+  - name: Github
+    description: GitHub project integration
+  - name: Sections
+    description: Portfolio section management
+
+paths:
+  /content:
+    get:
+      summary: List all content
+      tags: [Content]
+      parameters:
+        - name: section
+          in: query
+          schema:
+            type: string
+            enum: [works, cv, academia, talks, labs, process]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+      responses:
+        200:
+          description: Paginated content list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContentList'
+
+    post:
+      summary: Create new content
+      tags: [Content]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContentCreate'
+      responses:
+        201:
+          description: Content created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Content'
+
+  /content/{id}:
+    get:
+      summary: Get content by ID
+      tags: [Content]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        200:
+          description: Content details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Content'
+
+    patch:
+      summary: Update content
+      tags: [Content]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContentUpdate'
+      responses:
+        200:
+          description: Content updated
+
+  /realtime/infer:
+    post:
+      summary: Run ML inference (Python service)
+      tags: [Realtime]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                image:
+                  type: string
+                  format: binary
+                model:
+                  type: string
+                  enum: [style-transfer, object-detection, pose-estimation, depth-estimation]
+      responses:
+        200:
+          description: Inference result
+
+  /realtime/stream:
+    get:
+      summary: WebSocket endpoint for real-time updates
+      tags: [Realtime]
+      responses:
+        101:
+          description: WebSocket upgrade
+
+  /animation/engine:
+    get:
+      summary: Get current animation engine
+      tags: [Animation]
+      responses:
+        200:
+          description: Current engine configuration
+
+    post:
+      summary: Switch animation engine
+      tags: [Animation]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                engine:
+                  type: string
+                  enum: [animejs, gsap]
+      responses:
+        200:
+          description: Engine switched
+
+  /github/projects:
+    get:
+      summary: List GitHub projects
+      tags: [Github]
+      responses:
+        200:
+          description: GitHub projects list
+
+  /sections:
+    get:
+      summary: Get all portfolio sections
+      tags: [Sections]
+      responses:
+        200:
+          description: Sections configuration
+
+  /admin/config:
+    get:
+      summary: Get site configuration
+      tags: [Admin]
+      responses:
+        200:
+          description: Site configuration
+
+    patch:
+      summary: Update site configuration
+      tags: [Admin]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SiteConfigUpdate'
+      responses:
+        200:
+          description: Configuration updated
+
+components:
+  schemas:
+    Content:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        section:
+          type: string
+        title:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    ContentCreate:
+      type: object
+      required: [section, title]
+      properties:
+        section:
+          type: string
+        title:
+          type: string
+
+    ContentUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        published:
+          type: boolean
+
+    ContentList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Content'
+        total:
+          type: integer
+
+    SiteConfigUpdate:
+      type: object
+      properties:
+        theme:
+          type: string
+        gpu_enabled:
+          type: boolean
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+security:
+  - bearerAuth: []

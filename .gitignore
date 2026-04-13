@@ -1,0 +1,53 @@
+# Nix
+result
+result-*
+.direnv/
+
+# Rust / Cargo
+target/
+**/target/
+*.pdb
+
+# Node / Bun
+node_modules/
+bun.lockb
+.pnp.*
+.yarn/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Elixir / Mix
+_build/
+deps/
+*.beam
+erl_crash.dump
+.elixir_ls/
+
+# Build artifacts
+dist/
+build/
+*.wasm
+*.log
+
+# IDE / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Claude
+.claude/

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="minimal" data-font="inter">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Stüssy Senik — Creative Technologist & Design Engineer" />
+    <title>Stüssy Senik — Portfolio</title>
+
+    <!-- Trunk replaces this with the compiled WASM + JS glue.
+         `data-target-name` picks the cdylib artifact (underscored) because
+         the frontend crate has `crate-type = ["cdylib", "rlib"]` — without
+         this hint trunk can't decide which of the two targets to bundle. -->
+    <link data-trunk rel="rust" href="Cargo.toml" data-target-name="portfolio_frontend" />
+
+    <!-- Global stylesheet (Trunk copies and fingerprints) -->
+    <link data-trunk rel="css" href="styles.css" />
+  </head>
+  <body>
+    <!-- Leptos mounts into <body> via mount_to_body() in lib.rs -->
+  </body>
+</html>

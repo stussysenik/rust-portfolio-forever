@@ -1,0 +1,163 @@
+// =============================================================================
+// DESIGN SYSTEM — Button Atom
+// =============================================================================
+// .btn                 — base button (inline-flex, sized, cursor)
+// .btn--primary        — filled accent background (10% rule color)
+// .btn--secondary      — outlined with border, transparent background
+// .btn--ghost          — no border, no background, text-only with hover state
+//
+// Size modifiers:
+//   .btn--sm           — compact (labels, inline actions)
+//   .btn--lg           — prominent (hero CTAs)
+//
+// State classes / attributes:
+//   :disabled / [aria-disabled="true"] — reduces opacity, blocks interaction
+//   :focus-visible                     — inherits global focus ring from _base.scss
+//   [data-loading]                     — adds a spinner cursor
+//
+// Motion: transitions use --dur-fast and --ease-standard tokens so they
+// automatically collapse to 0ms when prefers-reduced-motion is on.
+// =============================================================================
+
+// ---------------------------------------------------------------------------
+// Base button
+// Shared by ALL variants — do not put visual styles here, only structure.
+// ---------------------------------------------------------------------------
+.btn {
+  // Layout — inline-flex keeps icon + label aligned without extra markup
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  gap:             var(--space-2); // 8px between icon and label
+
+  // Sizing
+  padding-inline:  var(--space-6);  // 24px horizontal
+  padding-block:   var(--space-3);  // 12px vertical
+  min-height:      44px;            // WCAG 2.5.5 target size (44×44px min)
+
+  // Typography
+  font-family:  var(--font-sans);
+  font-size:    var(--text-sm);
+  font-weight:  var(--font-weight-semibold, 550);
+  line-height:  var(--leading-tight, 1.2);
+  letter-spacing: var(--tracking-wide, 0.025em);
+  text-decoration: none;
+  white-space: nowrap;
+
+  // Shape
+  border-radius: var(--radius-md, 8px);
+  border: 2px solid transparent;
+
+  // Interaction
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent; // remove tap flash on iOS
+
+  // Transitions — tokens are zeroed by prefers-reduced-motion
+  transition:
+    background-color var(--dur-fast)  var(--ease-standard),
+    border-color     var(--dur-fast)  var(--ease-standard),
+    color            var(--dur-fast)  var(--ease-standard),
+    box-shadow       var(--dur-fast)  var(--ease-standard),
+    transform        var(--dur-fast)  var(--ease-standard);
+
+  // Press feedback — slight downward push
+  &:active {
+    transform: translateY(1px);
+  }
+
+  // Disabled state — WCAG 1.4.3 requires disabled elements to still have
+  // enough context; we lower opacity but keep the visual shape.
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  // Loading indicator
+  &[data-loading] {
+    cursor: wait;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// .btn--primary — filled accent, inverse text (10% accent rule)
+// The dominant CTA. Use sparingly — one per page section maximum.
+// ---------------------------------------------------------------------------
+.btn--primary {
+  background-color: var(--color-accent);
+  border-color:     var(--color-accent);
+  color:            var(--color-bg); // inverse text for contrast
+
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--color-accent-hover);
+    border-color:     var(--color-accent-hover);
+  }
+
+  &:active {
+    background-color: var(--color-accent-hover);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// .btn--secondary — outlined, no fill
+// Secondary CTA: pair with primary for a "confirm / cancel" pattern.
+// ---------------------------------------------------------------------------
+.btn--secondary {
+  background-color: transparent;
+  border-color:     var(--color-border-strong);
+  color:            var(--color-fg);
+
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--color-bg-alt);
+    border-color:     var(--color-fg);
+  }
+
+  &:active {
+    background-color: var(--color-accent-subtle);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// .btn--ghost — no background, no border
+// Tertiary action: navigation links styled as buttons, icon-only actions.
+// ---------------------------------------------------------------------------
+.btn--ghost {
+  background-color: transparent;
+  border-color:     transparent;
+  color:            var(--color-fg-secondary);
+  padding-inline:   var(--space-3); // tighter horizontal padding
+
+  &:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--color-bg-alt);
+    color:            var(--color-fg);
+  }
+
+  &:active {
+    background-color: var(--color-accent-subtle);
+    color:            var(--color-accent);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Size modifiers
+// ---------------------------------------------------------------------------
+
+// Small — inline actions, table actions, badge-like buttons
+.btn--sm {
+  padding-inline: var(--space-4);   // 16px
+  padding-block:  var(--space-2);   // 8px
+  font-size:      var(--text-xs);
+  min-height:     36px;
+  border-radius:  var(--radius-sm, 4px);
+}
+
+// Large — prominent CTAs in hero sections or empty states
+.btn--lg {
+  padding-inline: var(--space-8);   // 32px
+  padding-block:  var(--space-5);   // 20px
+  font-size:      var(--text-lg);
+  min-height:     52px;
+  border-radius:  var(--radius-lg, 12px);
+}

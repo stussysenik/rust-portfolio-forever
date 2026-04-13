@@ -1,9 +1,11 @@
-pub mod app;
-pub mod controllers;
-pub mod middleware;
-pub mod models;
-pub mod services;
-pub mod views;
-pub mod workers;
+//! Library target for `portfolio-backend`.
+//!
+//! Exposes the internal modules so that secondary binaries (e.g. `src/bin/seed.rs`)
+//! can reuse the same database connection, SeaORM entities, and error types as
+//! the primary server binary. Cargo auto-picks `src/lib.rs` as a lib target
+//! alongside the existing `[[bin]]` without any Cargo.toml changes.
 
-pub use app::App;
+pub mod db;
+pub mod error;
+pub mod models;
+pub mod routes;

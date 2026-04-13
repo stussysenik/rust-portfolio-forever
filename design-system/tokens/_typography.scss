@@ -1,36 +1,134 @@
-// Design Tokens - Typography
+// =============================================================================
+// DESIGN SYSTEM — Typography Tokens
+// =============================================================================
+// Source: portfolio-forever/src/app.css  (font stacks, scale, weights)
+//
+// 5 typefaces, each selectable via [data-font="<name>"] on <html>:
+//   inter       — neutral system workhorse (default)
+//   mono        — JetBrains Mono, structured/technical
+//   serif       — Crimson Pro, editorial/literary
+//   code        — Fira Code, developer/ligature-heavy
+//   display     — Space Grotesk, expressive/display
+//
+// Type scale uses CSS clamp() for fluid sizing (minor-third ratio ~1.25).
+// Scale identifiers match Tailwind / common CSS utility naming conventions
+// so the design system can sit alongside utility-class approaches.
+//
+// All font weights ship from the Google Fonts import at the top — no
+// additional font loading setup needed by the consumer.
+// =============================================================================
 
+// ---------------------------------------------------------------------------
+// Google Fonts import — single request, all 5 typefaces
+// Using `display=swap` for CLS-friendly loading.
+// ---------------------------------------------------------------------------
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Fira+Code:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;700&display=swap');
+
+// ---------------------------------------------------------------------------
+// SCSS map — typeface stacks
+// Keys match the [data-font] attribute values for easy reference.
+// ---------------------------------------------------------------------------
+$typefaces: (
+  // Default sans — neutral, highly legible, excellent hinting at small sizes
+  inter:   'Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  // Structured monospaced — code, data tables, terminal output
+  mono:    '"JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", monospace',
+  // Humanist serif — long-form reading, editorial, literary content
+  serif:   '"Crimson Pro", Georgia, "Times New Roman", serif',
+  // Ligature monospace — developer/code with stylistic ligatures (->  => !=)
+  code:    '"Fira Code", "Cascadia Code", "SF Mono", monospace',
+  // Expressive sans — headings, display, navigation, marketing copy
+  display: '"Space Grotesk", system-ui, -apple-system, sans-serif',
+);
+
+// ---------------------------------------------------------------------------
+// Type scale — fluid via clamp(min, preferred, max)
+// Based on a ~1.25 ratio (minor third). From the source project's scale.
+//
+// clamp(min, fluid-value, max) — fluid-value uses vw so type grows with
+// viewport. min and max are hard stops so it never goes too small/large.
+// ---------------------------------------------------------------------------
 :root {
-  // Font families
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-  
-  // Type scale - using clamp for fluid sizing
-  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
-  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
-  --text-base: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
-  --text-lg: clamp(1.125rem, 1rem + 0.65vw, 1.25rem);
-  --text-xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
-  --text-2xl: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
-  --text-3xl: clamp(1.875rem, 1.5rem + 1.875vw, 2.5rem);
-  --text-4xl: clamp(2.25rem, 1.8rem + 2.25vw, 3.5rem);
-  --text-5xl: clamp(3rem, 2rem + 5vw, 5rem);
-  
-  // Line heights
-  --leading-tight: 1.2;
-  --leading-snug: 1.375;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.625;
-  
-  // Font weights
-  --font-normal: 400;
-  --font-medium: 500;
-  --font-semibold: 600;
-  --font-bold: 700;
-  
-  // Letter spacing
-  --tracking-tight: -0.025em;
+  // -- Fluid type scale (mobile-first, grows to desktop) ------------------
+  --text-xs:   clamp(0.688rem, 0.64rem + 0.20vw, 0.875rem);   // 11px → 14px
+  --text-sm:   clamp(0.813rem, 0.76rem + 0.25vw, 1rem);        // 13px → 16px
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.25rem);         // 16px → 20px
+  --text-lg:   clamp(1.125rem, 1rem + 0.50vw, 1.5rem);         // 18px → 24px
+  --text-xl:   clamp(1.5rem, 1.25rem + 0.85vw, 2.25rem);       // 24px → 36px
+  --text-2xl:  clamp(2rem, 1.60rem + 1.30vw, 3rem);            // 32px → 48px
+  --text-3xl:  clamp(2.5rem, 1.95rem + 1.80vw, 4rem);          // 40px → 64px
+  --text-4xl:  clamp(3.25rem, 2.40rem + 2.60vw, 5rem);         // 52px → 80px
+  --text-5xl:  clamp(4rem, 2.80rem + 4.20vw, 8rem);            // 64px → 128px
+
+  // -- Font families --------------------------------------------------------
+  // --font-sans is the "current" body font — switched by [data-font]
+  // --font-mono is the "current" mono font — also switchable
+  --font-sans: Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  // -- Weight scale ---------------------------------------------------------
+  // Fine-grained weight ladder matching the source project's variable-font
+  // setup. Inter ships as a variable font (wght@100..900).
+  --font-weight-thin:       100;
+  --font-weight-extralight: 200;
+  --font-weight-light:      300;
+  --font-weight-normal:     400;
+  --font-weight-medium:     450; // available in variable fonts
+  --font-weight-semibold:   550;
+  --font-weight-bold:       650;
+  --font-weight-black:      800;
+
+  // -- Line heights ---------------------------------------------------------
+  --leading-tight:   1.05;  // display headlines
+  --leading-snug:    1.20;  // large headings
+  --leading-normal:  1.55;  // body copy
+  --leading-relaxed: 1.70;  // spacious body, long-form reading
+
+  // -- Letter spacing -------------------------------------------------------
+  --tracking-tighter: -0.04em;  // large display, tight optical kerning
+  --tracking-tight:   -0.025em; // headings
+  --tracking-normal:  -0.011em; // body — slight tightening for Inter
+  --tracking-wide:     0.025em; // labels, small caps
+  --tracking-wider:    0.08em;  // monospaced, code labels
+  --tracking-widest:   0.15em;  // decorative, all-caps micro-copy
+}
+
+// ---------------------------------------------------------------------------
+// [data-font] — typeface switching
+// Each selector overrides --font-sans (and --font-mono where the typeface
+// is a monospaced face). Only --font-sans is toggled by default; consumers
+// can reach deeper by setting their own font stacks.
+// ---------------------------------------------------------------------------
+
+// Inter (default — matches :root above, but explicit for JS-toggled states)
+[data-font="inter"] {
+  --font-sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+// JetBrains Mono — sets both sans and mono to the same face
+// Useful for a "terminal" or "programmer" aesthetic across the whole page
+[data-font="mono"] {
+  --font-sans: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+  --tracking-normal: 0; // Monospaced faces don't benefit from negative tracking
+}
+
+// Crimson Pro — humanist old-style serif, editorial/literary
+[data-font="serif"] {
+  --font-sans: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --leading-normal: 1.65;  // serifs breathe slightly more
   --tracking-normal: 0;
-  --tracking-wide: 0.025em;
+}
+
+// Fira Code — ligature-heavy monospaced, developer aesthetic
+[data-font="code"] {
+  --font-sans: 'Fira Code', 'Cascadia Code', 'SF Mono', monospace;
+  --font-mono: 'Fira Code', 'Cascadia Code', 'SF Mono', monospace;
+  --tracking-normal: 0;
+}
+
+// Space Grotesk — geometric display sans, expressive and distinctive
+[data-font="display"] {
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --tracking-normal: -0.02em; // Space Grotesk sets well with subtle tightening
 }

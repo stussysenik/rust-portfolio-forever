@@ -1,10 +1,17 @@
 [package]
-name = "shared"
+# This crate is imported by both the Axum backend and the Leptos/WASM frontend.
+# Keep deps minimal: no async, no IO, no OS-specific code.
+name = "portfolio-shared"
 version = "0.1.0"
 edition = "2021"
+description = "Shared domain types and API DTOs for the portfolio monorepo"
 
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
-uuid = { version = "1.8", features = ["v4", "serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+uuid = { version = "1", features = ["v4", "serde", "js"] }
+getrandom = { version = "0.2", features = ["js"] }
 chrono = { version = "0.4", features = ["serde"] }

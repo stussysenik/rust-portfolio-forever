@@ -1,36 +1,167 @@
-// Design Tokens - Spacing
-// 4pt grid system
+// =============================================================================
+// DESIGN SYSTEM — Spacing Tokens
+// =============================================================================
+// Source: portfolio-forever/src/app.css  (--space-* scale + layout tokens)
+//
+// Base unit: 8px (0.5rem). Every step is a multiple of the base unit so
+// layouts automatically align to an 8px grid — the industry standard for
+// optical consistency on both 1x and 2x (Retina) displays.
+//
+// Scale: --space-0 through --space-24
+//   The number suffix represents the rem value × 0.25 (i.e. the Tailwind
+//   convention): space-1 = 0.25rem (4px), space-2 = 0.5rem (8px), etc.
+//   Alias tokens (--space-xs … --space-6xl) map to the numeric scale and
+//   match the source project's semantic names for easy migration.
+//
+// Container widths: --container-sm through --container-max
+//   From the source project's responsive grid system. --container-max is the
+//   hard upper limit (1600px) from the original design.
+// =============================================================================
 
 :root {
-  // Base spacing scale
-  --space-0: 0;
-  --space-1: 0.25rem;   // 4px
-  --space-2: 0.5rem;    // 8px
-  --space-3: 0.75rem;   // 12px
-  --space-4: 1rem;      // 16px
-  --space-5: 1.5rem;    // 24px
-  --space-6: 2rem;      // 32px
-  --space-8: 3rem;      // 48px
-  --space-10: 4rem;     // 64px
-  --space-12: 6rem;     // 96px
-  --space-16: 8rem;     // 128px
-  
-  // Semantic spacing
-  --space-xs: var(--space-1);
-  --space-sm: var(--space-2);
-  --space-md: var(--space-4);
-  --space-lg: var(--space-6);
-  --space-xl: var(--space-8);
-  --space-2xl: var(--space-12);
-  
+  // ---------------------------------------------------------------------------
+  // Numeric scale — 8px base grid
+  // ---------------------------------------------------------------------------
+  --space-0:   0;                  //   0px
+  --space-px:  1px;                //   1px — hairline
+  --space-0-5: 0.125rem;           //   2px — micro
+  --space-1:   0.25rem;            //   4px
+  --space-2:   0.5rem;             //   8px  ← base unit
+  --space-3:   0.75rem;            //  12px
+  --space-4:   1rem;               //  16px
+  --space-5:   1.25rem;            //  20px
+  --space-6:   1.5rem;             //  24px
+  --space-7:   1.75rem;            //  28px
+  --space-8:   2rem;               //  32px
+  --space-9:   2.25rem;            //  36px
+  --space-10:  2.5rem;             //  40px
+  --space-11:  2.75rem;            //  44px
+  --space-12:  3rem;               //  48px
+  --space-14:  3.5rem;             //  56px
+  --space-16:  4rem;               //  64px
+  --space-18:  4.5rem;             //  72px
+  --space-20:  5rem;               //  80px
+  --space-24:  6rem;               //  96px
+  --space-28:  7rem;               // 112px
+  --space-32:  8rem;               // 128px
+  --space-36:  9rem;               // 144px
+  --space-40:  10rem;              // 160px
+  --space-48:  12rem;              // 192px
+  --space-56:  14rem;              // 224px
+  --space-64:  16rem;              // 256px
+
+  // ---------------------------------------------------------------------------
+  // Semantic aliases — match source project's named tokens
+  // These are the tokens consumers should use in component SCSS; the numeric
+  // scale is the implementation detail.
+  // ---------------------------------------------------------------------------
+  --space-3xs: 0.0625rem;          //   1px
+  --space-2xs: 0.125rem;           //   2px
+  --space-xs:  var(--space-2);     //   8px
+  --space-sm:  var(--space-4);     //  16px
+  --space-md:  var(--space-6);     //  24px
+  --space-lg:  var(--space-8);     //  32px
+  --space-xl:  var(--space-12);    //  48px
+  --space-2xl: var(--space-16);    //  64px
+  --space-3xl: var(--space-24);    //  96px
+  --space-4xl: var(--space-32);    // 128px
+  --space-5xl: var(--space-40);    // 160px (was 8× in source)
+  --space-6xl: var(--space-48);    // 192px
+
+  // ---------------------------------------------------------------------------
+  // Section rhythm — breathing room between major page sections
+  // Scales up with viewport to match the source project's responsive gaps.
+  // ---------------------------------------------------------------------------
+  --section-gap: var(--space-3xl); // 96px default; overridden below
+
+  // ---------------------------------------------------------------------------
   // Container widths
-  --container-sm: 640px;
-  --container-md: 768px;
-  --container-lg: 1024px;
-  --container-xl: 1280px;
+  // ---------------------------------------------------------------------------
+  --container-sm:  640px;
+  --container-md:  768px;
+  --container-lg:  1024px;
+  --container-xl:  1280px;
   --container-2xl: 1536px;
-  
-  // Section padding
-  --section-padding-y: var(--space-12);
-  --section-padding-x: var(--space-4);
+  --container-max: 1600px;        // from source project's --container-max
+
+  // ---------------------------------------------------------------------------
+  // Layout grid tokens
+  // ---------------------------------------------------------------------------
+  --grid-columns:       4;        // mobile default — overridden in breakpoints
+  --grid-gap:           var(--space-sm);
+  --container-padding:  var(--space-sm);
+
+  // ---------------------------------------------------------------------------
+  // Gutter — the space between columns in a multi-column grid
+  // ---------------------------------------------------------------------------
+  --gutter-xs:  var(--space-2);   //  8px
+  --gutter-sm:  var(--space-4);   // 16px
+  --gutter-md:  var(--space-6);   // 24px
+  --gutter-lg:  var(--space-8);   // 32px
+  --gutter-xl:  var(--space-12);  // 48px
+
+  // ---------------------------------------------------------------------------
+  // Border radii — from source project
+  // ---------------------------------------------------------------------------
+  --radius-none: 0;
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-full: 9999px;
+
+  // ---------------------------------------------------------------------------
+  // Z-index system — pre-defined stacking layers
+  // ---------------------------------------------------------------------------
+  --z-base:     0;
+  --z-raised:   10;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-fixed:    1000;
+  --z-modal:    2000;
+  --z-popover:  2001;
+  --z-tooltip:  9999;
+}
+
+// ---------------------------------------------------------------------------
+// Responsive grid & section-gap overrides
+// Mirrors the source project's breakpoint ladder.
+// ---------------------------------------------------------------------------
+@media (min-width: 480px) {
+  :root {
+    --grid-columns:      6;
+    --container-padding: var(--space-xl);
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --grid-columns:      8;
+    --container-padding: var(--space-2xl);
+    --section-gap:       var(--space-3xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --grid-columns:      12;
+    --grid-gap:          var(--space-xl);
+    --container-padding: var(--space-3xl);
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --container-padding: var(--space-4xl);
+    --section-gap:       var(--space-4xl);
+  }
+}
+
+@media (min-width: 2560px) {
+  :root {
+    --grid-columns:  16;
+    --container-max: 2200px;
+    --container-padding: var(--space-5xl);
+    --section-gap:   calc(var(--space-6xl) * 1.25);
+  }
 }

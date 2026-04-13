@@ -1,0 +1,21 @@
+schema: spec-driven
+
+context: |
+  Tech stack: Rust (Loco.rs/Axum/SeaORM), Leptos WASM frontend, Svelte 5 islands, Python FastAPI ML, Elixir Phoenix realtime, Ruby DSL content layer, GPU shaders (WGSL/WebGPU).
+  Environment: Nix flake as outer envelope over Docker. direnv for per-service devShell activation.
+  Database: PostgreSQL via SeaORM. Redis for cache/session.
+  Design system: SCSS, 4 themes (minimal/studio/darkroom/accessible), OKLCH color space, WCAG 2.2 AA.
+  Routes: 16 target routes ported from SvelteKit 2.49 source project.
+  Shared types: `shared/` Rust crate compiled to WASM bindings for frontend type safety.
+  Conventional commits. Feature branches off main. No force pushes.
+
+rules:
+  proposal:
+    - Keep proposals under 50 lines (why/what/scope/out-of-scope only)
+    - Always include a "Non-goals" section
+    - Reference specific file paths and line numbers when discussing existing code
+  specs:
+    - Every requirement must have at least one Scenario block
+    - Use ADDED | MODIFIED | REMOVED delta sections
+    - OKLCH colors required for any color-related specs
+    - Accessibility requirements must cite WCAG 2.2 criterion numbers

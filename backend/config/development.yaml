@@ -1,22 +1,29 @@
-# Loco configuration
-logger:
-  enable: true
-  level: debug
-  format: compact
+# Development configuration for portfolio-backend.
+#
+# This file is read by the application at startup via the `config` crate.
+# Environment variables override these values, so DATABASE_URL in .env
+# always wins over the `database.url` field here.
+#
+# Secrets (JWT, API keys) must NOT be committed — use .env or environment
+# variables for anything sensitive.
 
 server:
+  host: "0.0.0.0"
   port: 3000
-  host: 0.0.0.0
 
 database:
-  uri: {{ get_env(name="DATABASE_URL", default="sqlite://portfolio.sqlite?mode=rwc") }}
-  enable_logging: false
-  connect_timeout: 5
-  idle_timeout: 1
+  # Override with DATABASE_URL env var in .env or CI
+  url: "postgres://postgres:postgres@localhost:5432/portfolio"
+  max_connections: 10
   min_connections: 1
-  max_connections: 1
+  # Enable sqlx query logging for local debugging (verbose — keep false in CI)
+  sqlx_logging: false
 
-auth:
-  jwt:
-    secret: "dev-secret"
-    expiration: 604800 # 7 days
+logging:
+  level: "info"
+  # Options: "pretty" | "json" | "compact"
+  format: "pretty"
+
+cors:
+  # In development allow all origins; tighten for staging/production
+  allowed_origins: ["*"]
